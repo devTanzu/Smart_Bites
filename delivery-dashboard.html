@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Dashboard - Smart Bites</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-motorcycle me-2"></i>Smart Bites - Delivery
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">
+                    <i class="fas fa-user me-2"></i>Delivery Person
+                </span>
+                <a class="nav-link" href="index.html">Back to Home</a>
+                <a class="nav-link" href="logout.php">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5 pt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">Delivery Dashboard</h1>
+                
+                <!-- Status Toggle -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Availability Status</h5>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="availabilityToggle" checked>
+                                    <label class="form-check-label" for="availabilityToggle">
+                                        Available for Delivery
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Today's Stats</h5>
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <h4 class="text-primary" id="today-deliveries">5</h4>
+                                        <small>Deliveries</small>
+                                    </div>
+                                    <div class="col-4">
+                                        <h4 class="text-success" id="completed-deliveries">3</h4>
+                                        <small>Completed</small>
+                                    </div>
+                                    <div class="col-4">
+                                        <h4 class="text-warning" id="pending-deliveries">2</h4>
+                                        <small>Pending</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <ul class="nav nav-tabs" id="deliveryTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="current-tab" data-bs-toggle="tab" data-bs-target="#current" type="button" role="tab">Current Orders</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="completed-tab" data-bs-toggle="tab" data-bs-target="#completed" type="button" role="tab">Completed</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="earnings-tab" data-bs-toggle="tab" data-bs-target="#earnings" type="button" role="tab">Earnings</button>
+                    </li>
+                </ul>
+
+                <!-- Tab Content -->
+                <div class="tab-content" id="deliveryTabContent">
+                    <!-- Current Orders Tab -->
+                    <div class="tab-pane fade show active" id="current" role="tabpanel">
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                <h5>Current Delivery Orders</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="current-orders-container">
+                                    <!-- Current orders will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Completed Orders Tab -->
+                    <div class="tab-pane fade" id="completed" role="tabpanel">
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                <h5>Completed Deliveries</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Order ID</th>
+                                                <th>Customer</th>
+                                                <th>Pickup Location</th>
+                                                <th>Delivery Address</th>
+                                                <th>Amount</th>
+                                                <th>Completed Time</th>
+                                                <th>Rating</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="completed-orders-table">
+                                            <!-- Completed orders will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Earnings Tab -->
+                    <div class="tab-pane fade" id="earnings" role="tabpanel">
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                <h5>Earnings Overview</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-4">
+                                    <div class="col-md-4">
+                                        <div class="card bg-primary text-white">
+                                            <div class="card-body text-center">
+                                                <h4 id="today-earnings">tk45.00</h4>
+                                                <p>Today's Earnings</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card bg-success text-white">
+                                            <div class="card-body text-center">
+                                                <h4 id="week-earnings">tk280.00</h4>
+                                                <p>This Week</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card bg-info text-white">
+                                            <div class="card-body text-center">
+                                                <h4 id="month-earnings">tk1,200.00</h4>
+                                                <p>This Month</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <h6>Recent Earnings</h6>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Date</th>
+                                                        <th>Deliveries</th>
+                                                        <th>Earnings</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="earnings-table">
+                                                    <!-- Earnings history will be loaded here -->
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div class="modal fade" id="orderDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Order Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="orderDetailsContent">
+                        <!-- Order details will be loaded here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success" onclick="updateDeliveryStatus('picked_up')">Picked Up</button>
+                    <button type="button" class="btn btn-info" onclick="updateDeliveryStatus('on_way')">On the Way</button>
+                    <button type="button" class="btn btn-primary" onclick="updateDeliveryStatus('delivered')">Delivered</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Modal -->
+    <div class="modal fade" id="navigationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Navigation</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="navigationContent">
+                        <!-- Navigation content will be loaded here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="openNavigation()">Open in Maps</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample data
+        const currentOrders = [
+            {
+                id: 1,
+                customer: 'John Doe',
+                pickup: 'Smart Bites Restaurant, 123 Food Street',
+                delivery: '456 Main Street, City, State 12345',
+                items: 'Chicken Wings x2, Pizza x1',
+                amount: 45.97,
+                status: 'ready',
+                customerPhone: '+1 (555) 123-4567',
+                estimatedTime: '25 min'
+            },
+            {
+                id: 2,
+                customer: 'Jane Smith',
+                pickup: 'Smart Bites Restaurant, 123 Food Street',
+                delivery: '789 Oak Avenue, City, State 12345',
+                items: 'Salad x1, Coffee x1',
+                amount: 15.98,
+                status: 'picked_up',
+                customerPhone: '+1 (555) 987-6543',
+                estimatedTime: '15 min'
+            }
+        ];
+
+        const completedOrders = [
+            {
+                id: 3,
+                customer: 'Mike Johnson',
+                pickup: 'Smart Bites Restaurant, 123 Food Street',
+                delivery: '321 Pine Street, City, State 12345',
+                amount: 32.50,
+                completedTime: '2024-01-15 14:30',
+                rating: 5
+            }
+        ];
+
+        const earningsHistory = [
+            { date: '2024-01-15', deliveries: 8, earnings: 45.00 },
+            { date: '2024-01-14', deliveries: 6, earnings: 38.00 },
+            { date: '2024-01-13', deliveries: 7, earnings: 42.00 }
+        ];
+
+        let currentOrderId = null;
+
+        // Load data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCurrentOrders();
+            loadCompletedOrders();
+            loadEarnings();
+            setupAvailabilityToggle();
+        });
+
+        function loadCurrentOrders() {
+            const container = document.getElementById('current-orders-container');
+            if (currentOrders.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-4">
+                        <i class="fas fa-motorcycle fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No current orders</h5>
+                        <p class="text-muted">You will be notified when new orders are assigned to you.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = currentOrders.map(order => `
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h6 class="card-title">Order #${order.id}</h6>
+                                <p class="card-text mb-1"><strong>Customer:</strong> ${order.customer}</p>
+                                <p class="card-text mb-1"><strong>Items:</strong> ${order.items}</p>
+                                <p class="card-text mb-1"><strong>Amount:</strong> $${order.amount}</p>
+                                <p class="card-text mb-1"><strong>Pickup:</strong> ${order.pickup}</p>
+                                <p class="card-text mb-1"><strong>Delivery:</strong> ${order.delivery}</p>
+                                <p class="card-text mb-0"><strong>ETA:</strong> ${order.estimatedTime}</p>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <span class="badge bg-${getStatusColor(order.status)} mb-2">${order.status.replace('_', ' ')}</span>
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-sm btn-primary" onclick="viewOrderDetails(${order.id})">
+                                        <i class="fas fa-eye me-1"></i>View Details
+                                    </button>
+                                    <button class="btn btn-sm btn-success" onclick="startNavigation(${order.id})">
+                                        <i class="fas fa-map-marker-alt me-1"></i>Navigate
+                                    </button>
+                                    <button class="btn btn-sm btn-info" onclick="callCustomer('${order.customerPhone}')">
+                                        <i class="fas fa-phone me-1"></i>Call Customer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadCompletedOrders() {
+            const tableBody = document.getElementById('completed-orders-table');
+            tableBody.innerHTML = completedOrders.map(order => `
+                <tr>
+                    <td>#${order.id}</td>
+                    <td>${order.customer}</td>
+                    <td>${order.pickup}</td>
+                    <td>${order.delivery}</td>
+                    <td>$${order.amount}</td>
+                    <td>${order.completedTime}</td>
+                    <td>
+                        <div class="text-warning">
+                            ${'<i class="fas fa-star"></i>'.repeat(order.rating)}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function loadEarnings() {
+            const tableBody = document.getElementById('earnings-table');
+            tableBody.innerHTML = earningsHistory.map(earning => `
+                <tr>
+                    <td>${earning.date}</td>
+                    <td>${earning.deliveries}</td>
+                    <td>$${earning.earnings}</td>
+                </tr>
+            `).join('');
+        }
+
+        function setupAvailabilityToggle() {
+            const toggle = document.getElementById('availabilityToggle');
+            toggle.addEventListener('change', function() {
+                const isAvailable = this.checked;
+                updateAvailability(isAvailable);
+            });
+        }
+
+        function updateAvailability(isAvailable) {
+            // Update availability status
+            const status = isAvailable ? 'Available' : 'Unavailable';
+            const color = isAvailable ? 'success' : 'danger';
+            
+            // Show notification
+            showNotification(`Status updated to: ${status}`, color);
+            
+            // In a real app, this would make an API call to update the database
+            console.log(`Availability updated to: ${isAvailable}`);
+        }
+
+        function viewOrderDetails(orderId) {
+            currentOrderId = orderId;
+            const order = currentOrders.find(o => o.id === orderId);
+            
+            if (!order) return;
+
+            document.getElementById('orderDetailsContent').innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Order Information</h6>
+                        <p><strong>Order ID:</strong> #${order.id}</p>
+                        <p><strong>Customer:</strong> ${order.customer}</p>
+                        <p><strong>Phone:</strong> ${order.customerPhone}</p>
+                        <p><strong>Items:</strong> ${order.items}</p>
+                        <p><strong>Amount:</strong> $${order.amount}</p>
+                        <p><strong>Status:</strong> <span class="badge bg-${getStatusColor(order.status)}">${order.status.replace('_', ' ')}</span></p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Location Details</h6>
+                        <p><strong>Pickup Location:</strong></p>
+                        <p class="text-muted">${order.pickup}</p>
+                        <p><strong>Delivery Address:</strong></p>
+                        <p class="text-muted">${order.delivery}</p>
+                        <p><strong>Estimated Time:</strong> ${order.estimatedTime}</p>
+                    </div>
+                </div>
+            `;
+            
+            new bootstrap.Modal(document.getElementById('orderDetailsModal')).show();
+        }
+
+        function updateDeliveryStatus(status) {
+            if (!currentOrderId) return;
+
+            // Update order status
+            const order = currentOrders.find(o => o.id === currentOrderId);
+            if (order) {
+                order.status = status;
+                
+                // Show notification
+                showNotification(`Order #${currentOrderId} status updated to: ${status.replace('_', ' ')}`, 'success');
+                
+                // Close modal and reload orders
+                bootstrap.Modal.getInstance(document.getElementById('orderDetailsModal')).hide();
+                loadCurrentOrders();
+                
+                // If delivered, move to completed orders
+                if (status === 'delivered') {
+                    moveToCompleted(currentOrderId);
+                }
+            }
+        }
+
+        function moveToCompleted(orderId) {
+            const order = currentOrders.find(o => o.id === orderId);
+            if (order) {
+                completedOrders.unshift({
+                    id: order.id,
+                    customer: order.customer,
+                    pickup: order.pickup,
+                    delivery: order.delivery,
+                    amount: order.amount,
+                    completedTime: new Date().toLocaleString(),
+                    rating: 0
+                });
+                
+                // Remove from current orders
+                const index = currentOrders.findIndex(o => o.id === orderId);
+                if (index > -1) {
+                    currentOrders.splice(index, 1);
+                }
+                
+                loadCompletedOrders();
+            }
+        }
+
+        function startNavigation(orderId) {
+            const order = currentOrders.find(o => o.id === orderId);
+            if (!order) return;
+
+            document.getElementById('navigationContent').innerHTML = `
+                <h6>Navigation to Delivery Location</h6>
+                <p><strong>Address:</strong> ${order.delivery}</p>
+                <p><strong>Customer:</strong> ${order.customer}</p>
+                <p><strong>Phone:</strong> ${order.customerPhone}</p>
+                <p class="text-muted">Click "Open in Maps" to navigate using your preferred map application.</p>
+            `;
+            
+            new bootstrap.Modal(document.getElementById('navigationModal')).show();
+        }
+
+        function openNavigation() {
+            const order = currentOrders.find(o => o.id === currentOrderId);
+            if (order) {
+                // Open in Google Maps (you can modify this for other map services)
+                const address = encodeURIComponent(order.delivery);
+                window.open(`https://www.google.com/maps/search/?api=1&query=${address}`, '_blank');
+            }
+            bootstrap.Modal.getInstance(document.getElementById('navigationModal')).hide();
+        }
+
+        function callCustomer(phoneNumber) {
+            // In a real app, this would initiate a phone call
+            // For web demo, we'll just show an alert
+            alert(`Calling customer at ${phoneNumber}`);
+        }
+
+        function getStatusColor(status) {
+            const colors = {
+                'ready': 'warning',
+                'picked_up': 'info',
+                'on_way': 'primary',
+                'delivered': 'success'
+            };
+            return colors[status] || 'secondary';
+        }
+
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+
+        // Simulate real-time updates (in a real app, this would be WebSocket)
+        setInterval(() => {
+            // Check for new orders or status updates
+            console.log('Checking for updates...');
+        }, 30000); // Check every 30 seconds
+    </script>
+</body>
+</html>

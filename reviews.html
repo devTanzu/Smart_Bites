@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews & Ratings - Smart Bites</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-utensils me-2"></i>Smart Bites
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="menu.html">Menu</a>
+                <a class="nav-link active" href="reviews.html">Reviews</a>
+                <a class="nav-link" href="login.html">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5 pt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">Reviews & Ratings</h1>
+                
+                <!-- Overall Rating Summary -->
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h2 class="text-warning">4.5</h2>
+                                <div class="text-warning mb-2">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <p class="text-muted">Overall Rating</p>
+                                <small class="text-muted">Based on 1,247 reviews</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>Rating Distribution</h5>
+                                <div class="rating-bars">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span class="me-2">5★</span>
+                                        <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                            <div class="progress-bar bg-warning" style="width: 65%"></div>
+                                        </div>
+                                        <span class="text-muted">65%</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span class="me-2">4★</span>
+                                        <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                            <div class="progress-bar bg-warning" style="width: 20%"></div>
+                                        </div>
+                                        <span class="text-muted">20%</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span class="me-2">3★</span>
+                                        <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                            <div class="progress-bar bg-warning" style="width: 10%"></div>
+                                        </div>
+                                        <span class="text-muted">10%</span>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span class="me-2">2★</span>
+                                        <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                            <div class="progress-bar bg-warning" style="width: 3%"></div>
+                                        </div>
+                                        <span class="text-muted">3%</span>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="me-2">1★</span>
+                                        <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                            <div class="progress-bar bg-warning" style="width: 2%"></div>
+                                        </div>
+                                        <span class="text-muted">2%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Filters -->
+                <div class="row mb-4">
+                    <div class="col-md-8">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline-primary active" onclick="filterReviews('all')">All Reviews</button>
+                            <button type="button" class="btn btn-outline-primary" onclick="filterReviews('restaurant')">Restaurant</button>
+                            <button type="button" class="btn btn-outline-primary" onclick="filterReviews('food')">Food</button>
+                            <button type="button" class="btn btn-outline-primary" onclick="filterReviews('delivery')">Delivery</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <select class="form-select" id="sortReviews" onchange="sortReviews()">
+                            <option value="recent">Most Recent</option>
+                            <option value="rating">Highest Rating</option>
+                            <option value="helpful">Most Helpful</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Write Review Button -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#writeReviewModal">
+                            <i class="fas fa-pen me-2"></i>Write a Review
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Reviews List -->
+                <div class="row">
+                    <div class="col-12">
+                        <div id="reviews-container">
+                            <!-- Reviews will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Load More Button -->
+                <div class="row mt-4">
+                    <div class="col-12 text-center">
+                        <button class="btn btn-outline-primary" onclick="loadMoreReviews()">
+                            Load More Reviews
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Write Review Modal -->
+    <div class="modal fade" id="writeReviewModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Write a Review</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="reviewForm">
+                        <div class="mb-3">
+                            <label class="form-label">Review Type (Select all that apply)</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="reviewType[]" id="restaurantReview" value="restaurant" checked>
+                                <label class="form-check-label" for="restaurantReview">
+                                    Restaurant Experience
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="reviewType[]" id="foodReview" value="food">
+                                <label class="form-check-label" for="foodReview">
+                                    Food Quality
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="reviewType[]" id="deliveryReview" value="delivery">
+                                <label class="form-check-label" for="deliveryReview">
+                                    Delivery Service
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Rating</label>
+                            <div class="rating-input">
+                                <i class="fas fa-star fa-2x text-muted" data-rating="1"></i>
+                                <i class="fas fa-star fa-2x text-muted" data-rating="2"></i>
+                                <i class="fas fa-star fa-2x text-muted" data-rating="3"></i>
+                                <i class="fas fa-star fa-2x text-muted" data-rating="4"></i>
+                                <i class="fas fa-star fa-2x text-muted" data-rating="5"></i>
+                            </div>
+                            <input type="hidden" id="selectedRating" name="rating" value="0">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="reviewTitle" class="form-label">Review Title</label>
+                            <input type="text" class="form-control" id="reviewTitle" name="title" placeholder="Summarize your experience">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="reviewText" class="form-label">Review Details</label>
+                            <textarea class="form-control" id="reviewText" name="text" rows="5" placeholder="Share your experience in detail..."></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Order Details (Optional)</label>
+                            <select class="form-select" id="orderSelect" name="orderId">
+                                <option value="">Select an order to review</option>
+                                <?php if(isset($userOrders) && !empty($userOrders)): ?>
+                                    <?php foreach($userOrders as $order): ?>
+                                        <option value="<?php echo $order['id']; ?>">
+                                            Order #<?php echo $order['id']; ?> - 
+                                            <?php echo date('M j, Y', strtotime($order['created_at'])); ?> 
+                                            (<?php echo $order['item_count']; ?> items)
+                                        </option>
+                                    <?php endforeach; ?>
+                                <?php else: ?>
+                                    <option value="" disabled>No eligible orders found</option>
+                                <?php endif; ?>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="submitReview()">Submit Review</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reply to Review Modal -->
+    <div class="modal fade" id="replyModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Reply to Review</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="reviewToReply">
+                        <!-- Review details will be loaded here -->
+                    </div>
+                    <div class="mt-3">
+                        <label for="replyText" class="form-label">Your Response</label>
+                        <textarea class="form-control" id="replyText" rows="4" placeholder="Write your response..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="submitReply()">Submit Reply</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample reviews data
+        const reviews = [
+            {
+                id: 1,
+                user: 'John Doe',
+                rating: 5,
+                title: 'Excellent food and service!',
+                text: 'The pizza was absolutely delicious and the delivery was super fast. Will definitely order again!',
+                type: 'restaurant',
+                date: '2024-01-15',
+                helpful: 12,
+                orderId: 1234,
+                hasReply: false
+            },
+            {
+                id: 2,
+                user: 'Jane Smith',
+                rating: 4,
+                title: 'Great food, good delivery',
+                text: 'The chicken wings were crispy and flavorful. Delivery took a bit longer than expected but the food was worth the wait.',
+                type: 'food',
+                date: '2024-01-14',
+                helpful: 8,
+                orderId: 1235,
+                hasReply: true,
+                reply: {
+                    author: 'Restaurant Manager',
+                    text: 'Thank you for your feedback! We\'re working on improving our delivery times.',
+                    date: '2024-01-14'
+                }
+            },
+            {
+                id: 3,
+                user: 'Mike Johnson',
+                rating: 5,
+                title: 'Fast and friendly delivery',
+                text: 'The delivery person was very polite and the food arrived hot and fresh. Highly recommend!',
+                type: 'delivery',
+                date: '2024-01-13',
+                helpful: 15,
+                orderId: 1236,
+                hasReply: false
+            }
+        ];
+
+        let currentFilter = 'all';
+        let currentSort = 'recent';
+
+        // Load reviews on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadReviews();
+            setupRatingInput();
+            updateOverallRating();
+        });
+
+        async function loadReviews() {
+            try {
+                const response = await fetch('php/api/reviews.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        action: 'get_reviews'
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    const reviews = data.reviews;
+                    displayReviews(reviews);
+                } else {
+                    console.error('Failed to load reviews:', data.message);
+                    displayReviews([]); // Show empty state
+                }
+            } catch (error) {
+                console.error('Error loading reviews:', error);
+                displayReviews([]); // Show empty state
+            }
+        }
+
+        function displayReviews(reviewsData) {
+            const container = document.getElementById('reviews-container');
+            const filteredReviews = filterReviewsByType(reviewsData, currentFilter);
+            const sortedReviews = sortReviewsByCriteria(filteredReviews, currentSort);
+            
+            if (sortedReviews.length === 0) {
+                container.innerHTML = '<div class="text-center text-muted py-4"><h5>No reviews found</h5><p>Be the first to write a review!</p></div>';
+                return;
+            }
+            
+            container.innerHTML = sortedReviews.map(review => `
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h6 class="card-title mb-1">${review.title}</h6>
+                                <div class="text-warning mb-2">
+                                    ${'<i class="fas fa-star"></i>'.repeat(review.rating)}
+                                    ${'<i class="far fa-star"></i>'.repeat(5 - review.rating)}
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <small class="text-muted">${new Date(review.created_at).toLocaleDateString()}</small>
+                                <br>
+                                ${displayReviewTypes(review.review_type)}
+                            </div>
+                        </div>
+                        
+                        <p class="card-text">${review.review_text}</p>
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <small class="text-muted">by ${review.user_name || 'Anonymous'}</small>
+                                ${review.order_id ? `<br><small class="text-muted">Order #${review.order_id}</small>` : ''}
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-primary" onclick="markHelpful(${review.id})">
+                                    <i class="fas fa-thumbs-up me-1"></i>Helpful (0)
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="replyToReview(${review.id})">
+                                    <i class="fas fa-reply me-1"></i>Reply
+                                </button>
+                            </div>
+                        </div>
+                        
+                        ${review.hasReply ? `
+                            <div class="mt-3 p-3 bg-light rounded">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <strong>${review.reply.author}</strong>
+                                        <small class="text-muted ms-2">${review.reply.date}</small>
+                                    </div>
+                                </div>
+                                <p class="mb-0 mt-1">${review.reply.text}</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterReviews(type) {
+            currentFilter = type;
+            
+            // Update active button
+            document.querySelectorAll('.btn-group .btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            loadReviews();
+        }
+
+        function sortReviews() {
+            currentSort = document.getElementById('sortReviews').value;
+            loadReviews();
+        }
+
+        function filterReviewsByType(reviews, type) {
+            if (type === 'all') return reviews;
+            // Handle both comma-separated and single values for review_type
+            return reviews.filter(review => {
+                if (review.review_type.includes(',')) {
+                    return review.review_type.split(',').includes(type);
+                }
+                return review.review_type === type;
+            });
+        }
+
+        function sortReviewsByCriteria(reviews, criteria) {
+            switch (criteria) {
+                case 'recent':
+                    return reviews.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                case 'rating':
+                    return reviews.sort((a, b) => b.rating - a.rating);
+                case 'helpful':
+                    return reviews.sort((a, b) => 0); // No helpful count in DB yet
+                default:
+                    return reviews;
+            }
+        }
+
+        async function updateOverallRating() {
+            try {
+                const response = await fetch('php/api/reviews.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        action: 'get_average_rating'
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    // Update overall rating display
+                    const ratingElement = document.querySelector('.card-body h2');
+                    const reviewCountElement = document.querySelector('.card-body small');
+                    
+                    if (ratingElement) {
+                        ratingElement.textContent = data.avg_rating || '0.0';
+                    }
+                    if (reviewCountElement) {
+                        reviewCountElement.textContent = `Based on ${data.total_reviews} reviews`;
+                    }
+                    
+                    // Update star display
+                    const starsContainer = document.querySelector('.text-warning.mb-2');
+                    if (starsContainer) {
+                        const rating = parseFloat(data.avg_rating);
+                        const fullStars = Math.floor(rating);
+                        const hasHalfStar = rating % 1 >= 0.5;
+                        
+                        starsContainer.innerHTML = 
+                            '<i class="fas fa-star"></i>'.repeat(fullStars) +
+                            (hasHalfStar ? '<i class="fas fa-star-half-alt"></i>' : '') +
+                            '<i class="far fa-star"></i>'.repeat(5 - fullStars - (hasHalfStar ? 1 : 0));
+                    }
+                }
+            } catch (error) {
+                console.error('Error updating overall rating:', error);
+            }
+        }
+
+        function getReviewTypeColor(type) {
+            const colors = {
+                'restaurant': 'primary',
+                'food': 'success',
+                'delivery': 'info'
+            };
+            return colors[type] || 'secondary';
+        }
+
+        function displayReviewTypes(typesString) {
+            // Handle both single values and comma-separated values
+            const types = typesString.includes(',') ? typesString.split(',') : [typesString];
+            
+            return types.map(type => {
+                const color = getReviewTypeColor(type);
+                return `<span class="badge bg-${color} me-1">${type.charAt(0).toUpperCase() + type.slice(1)}</span>`;
+            }).join('');
+        }
+
+        function setupRatingInput() {
+            const stars = document.querySelectorAll('.rating-input i');
+            const ratingInput = document.getElementById('selectedRating');
+            
+            stars.forEach(star => {
+                star.addEventListener('mouseenter', function() {
+                    const rating = this.getAttribute('data-rating');
+                    highlightStars(rating);
+                });
+                
+                star.addEventListener('click', function() {
+                    const rating = this.getAttribute('data-rating');
+                    ratingInput.value = rating;
+                    highlightStars(rating);
+                });
+            });
+            
+            document.querySelector('.rating-input').addEventListener('mouseleave', function() {
+                const currentRating = ratingInput.value;
+                highlightStars(currentRating);
+            });
+        }
+
+        function highlightStars(rating) {
+            const stars = document.querySelectorAll('.rating-input i');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.remove('text-muted');
+                    star.classList.add('text-warning');
+                } else {
+                    star.classList.remove('text-warning');
+                    star.classList.add('text-muted');
+                }
+            });
+        }
+
+        async function submitReview() {
+            const form = document.getElementById('reviewForm');
+            const formData = new FormData(form);
+            
+            const rating = document.getElementById('selectedRating').value;
+            if (rating == 0) {
+                alert('Please select a rating');
+                return;
+            }
+            
+            if (!formData.get('title')) {
+                alert('Please enter a review title');
+                return;
+            }
+            
+            if (!formData.get('text')) {
+                alert('Please enter review details');
+                return;
+            }
+            
+            // Get user ID from PHP session
+            const userId = <?php echo isset($_SESSION['user_id']) ? $_SESSION['user_id'] : 'null'; ?>;
+            
+            // Check if user is logged in
+            if (!userId) {
+                alert('Please log in to submit a review');
+                window.location.href = 'login.php?redirect=reviews.php';
+                return;
+            }
+            
+            // Get all selected review types
+            const reviewTypes = Array.from(document.querySelectorAll('input[name="reviewType[]"]:checked')).map(cb => cb.value);
+            
+            // Make sure at least one review type is selected
+            if (reviewTypes.length === 0) {
+                alert('Please select at least one review type');
+                return;
+            }
+            
+            const reviewData = {
+                user_id: userId,
+                rating: parseInt(rating),
+                title: formData.get('title'),
+                text: formData.get('text'),
+                type: reviewTypes,
+                order_id: formData.get('orderId') || null
+            };
+            
+            try {
+                const response = await fetch('php/api/reviews.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        action: 'submit_review',
+                        ...reviewData
+                    })
+                });
+                
+                const result = await response.json();
+                if (result.success) {
+                    alert('Review submitted successfully!');
+                    
+                    // Reset form and close modal
+                    form.reset();
+                    document.getElementById('selectedRating').value = 0;
+                    highlightStars(0);
+                    bootstrap.Modal.getInstance(document.getElementById('writeReviewModal')).hide();
+                    
+                    // Reload reviews and update rating display
+                    loadReviews();
+                    updateOverallRating();
+                } else {
+                    alert('Error submitting review: ' + (result.message || 'Unknown error'));
+                }
+            } catch (error) {
+                console.error('Error submitting review:', error);
+                alert('Error submitting review. Please try again.');
+            }
+        }
+
+        function replyToReview(reviewId) {
+            const review = reviews.find(r => r.id === reviewId);
+            if (!review) return;
+            
+            document.getElementById('reviewToReply').innerHTML = `
+                <div class="border-bottom pb-2 mb-2">
+                    <strong>${review.title}</strong>
+                    <div class="text-warning">
+                        ${'<i class="fas fa-star"></i>'.repeat(review.rating)}
+                    </div>
+                    <p class="mb-0">${review.text}</p>
+                    <small class="text-muted">by ${review.user} on ${review.date}</small>
+                </div>
+            `;
+            
+            new bootstrap.Modal(document.getElementById('replyModal')).show();
+        }
+
+        function submitReply() {
+            const replyText = document.getElementById('replyText').value;
+            if (!replyText.trim()) {
+                alert('Please enter a reply');
+                return;
+            }
+            
+            // In a real app, this would be sent to the server
+            console.log('Submitting reply:', replyText);
+            alert('Reply submitted successfully!');
+            
+            // Reset and close modal
+            document.getElementById('replyText').value = '';
+            bootstrap.Modal.getInstance(document.getElementById('replyModal')).hide();
+            
+            // Reload reviews
+            loadReviews();
+        }
+
+        function markHelpful(reviewId) {
+            const review = reviews.find(r => r.id === reviewId);
+            if (review) {
+                review.helpful++;
+                loadReviews();
+            }
+        }
+
+        function loadMoreReviews() {
+            alert('Loading more reviews...');
+            // In a real app, this would load more reviews from the server
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .result { margin: 20px 0; padding: 10px; border: 1px solid #ddd; background-color: #f9f9f9; }
+        .success { border-color: green; background-color: #e6ffe6; }
+        .error { border-color: red; background-color: #ffe6e6; }
+        pre { white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h1>Analytics API Test</h1>
+    
+    <div id="connection-test">
+        <h2>Database Connection Test</h2>
+        <button id="test-connection">Test Connection</button>
+        <div class="result" id="connection-result"></div>
+    </div>
+    
+    <div id="analytics-test">
+        <h2>Analytics API Test</h2>
+        <button id="test-analytics">Test Analytics API</button>
+        <div class="result" id="analytics-result"></div>
+    </div>
+
+    <script>
+        document.getElementById('test-connection').addEventListener('click', async function() {
+            const resultDiv = document.getElementById('connection-result');
+            resultDiv.innerHTML = 'Testing connection...';
+            resultDiv.className = 'result';
+            
+            try {
+                const response = await fetch('php/api/test_analytics.php');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <p><strong>Success:</strong> ${data.message}</p>
+                        <p>Order count: ${data.data.order_count}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `
+                        <p><strong>Error:</strong> ${data.message}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `<p><strong>Error:</strong> ${error.message}</p>`;
+            }
+        });
+        
+        document.getElementById('test-analytics').addEventListener('click', async function() {
+            const resultDiv = document.getElementById('analytics-result');
+            resultDiv.innerHTML = 'Testing analytics API...';
+            resultDiv.className = 'result';
+            
+            try {
+                const response = await fetch('php/api/analytics.php');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <p><strong>Success:</strong> Analytics data retrieved</p>
+                        <p>Total Revenue: $${data.data.total_revenue}</p>
+                        <p>Commission Earned: $${data.data.commission_earned}</p>
+                        <p>Total Orders: ${data.data.total_orders}</p>
+                        <p>Average Order Value: $${data.data.avg_order_value}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `
+                        <p><strong>Error:</strong> ${data.message}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `<p><strong>Error:</strong> ${error.message}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>

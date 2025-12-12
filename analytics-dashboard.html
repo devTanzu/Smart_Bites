@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - Smart Bites</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-chart-line me-2"></i>Smart Bites - Analytics
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">
+                    <i class="fas fa-user-shield me-2"></i>Super Admin
+                </span>
+                <a class="nav-link" href="super-admin-dashboard.html">Dashboard</a>
+                <a class="nav-link" href="logout.php">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5 pt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">Analytics Dashboard</h1>
+                
+                <!-- Date Range Filter -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline-primary active" onclick="setDateRange('today')">Today</button>
+                            <button type="button" class="btn btn-outline-primary" onclick="setDateRange('week')">This Week</button>
+                            <button type="button" class="btn btn-outline-primary" onclick="setDateRange('month')">This Month</button>
+                            <button type="button" class="btn btn-outline-primary" onclick="setDateRange('year')">This Year</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <button class="btn btn-success" onclick="exportReport()">
+                            <i class="fas fa-download me-2"></i>Export Report
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Key Metrics Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card text-white bg-primary">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h4 id="total-revenue">tk45,230</h4>
+                                        <p class="mb-0">Total Revenue</p>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="fas fa-money-bill fa-2x"></i>
+                                    </div>
+                                </div>
+                                <small class="text-light">+12.5% from last period</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-success">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h4 id="total-orders">1,247</h4>
+                                        <p class="mb-0">Total Orders</p>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="fas fa-shopping-cart fa-2x"></i>
+                                    </div>
+                                </div>
+                                <small class="text-light">+8.3% from last period</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-info">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h4 id="avg-order-value">tk36.35</h4>
+                                        <p class="mb-0">Avg Order Value</p>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="fas fa-chart-bar fa-2x"></i>
+                                    </div>
+                                </div>
+                                <small class="text-light">+5.2% from last period</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-warning">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h4 id="customer-satisfaction">4.5</h4>
+                                        <p class="mb-0">Avg Rating</p>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="fas fa-star fa-2x"></i>
+                                    </div>
+                                </div>
+                                <small class="text-light">+0.2 from last period</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="row mb-4">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Revenue Trend</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="revenueChart" height="100"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Order Status Distribution</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="orderStatusChart" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Charts -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Top Selling Items</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="topItemsChart" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Peak Hours</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="peakHoursChart" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restaurant Performance Table -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Restaurant Performance</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Restaurant</th>
+                                                <th>Orders</th>
+                                                <th>Revenue</th>
+                                                <th>Avg Rating</th>
+                                                <th>Completion Rate</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="restaurant-performance-table">
+                                            <!-- Restaurant performance data will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Report Modal -->
+    <div class="modal fade" id="detailedReportModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detailed Analytics Report</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="detailed-report-content">
+                        <!-- Detailed report content will be loaded here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="printReport()">
+                        <i class="fas fa-print me-2"></i>Print Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentDateRange = 'month';
+        let charts = {};
+
+        // Sample data
+        const analyticsData = {
+            revenue: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                data: [12000, 15000, 18000, 22000, 25000, 28000]
+            },
+            orderStatus: {
+                labels: ['Completed', 'In Progress', 'Cancelled', 'Pending'],
+                data: [65, 20, 10, 5]
+            },
+            topItems: {
+                labels: ['Pizza', 'Burger', 'Wings', 'Salad', 'Pasta'],
+                data: [45, 30, 25, 20, 15]
+            },
+            peakHours: {
+                labels: ['12-2 PM', '2-4 PM', '4-6 PM', '6-8 PM', '8-10 PM'],
+                data: [25, 15, 20, 35, 30]
+            }
+        };
+
+        const restaurantPerformance = [
+            { name: 'Smart Bites Restaurant', orders: 456, revenue: 12500, rating: 4.5, completion: 95, status: 'active' },
+            { name: 'Pizza Palace', orders: 234, revenue: 8900, rating: 4.2, completion: 92, status: 'active' },
+            { name: 'Burger House', orders: 189, revenue: 6700, rating: 4.0, completion: 88, status: 'active' },
+            { name: 'Taco Corner', orders: 156, revenue: 5200, rating: 4.3, completion: 90, status: 'inactive' }
+        ];
+
+        // Load analytics on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCharts();
+            loadRestaurantPerformance();
+            updateMetrics();
+        });
+
+        function initializeCharts() {
+            // Revenue Chart
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            charts.revenue = new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: analyticsData.revenue.labels,
+                    datasets: [{
+                        label: 'Revenue (tk)',
+                        data: analyticsData.revenue.data,
+                        borderColor: 'rgb(75, 192, 192)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Order Status Chart
+            const orderStatusCtx = document.getElementById('orderStatusChart').getContext('2d');
+            charts.orderStatus = new Chart(orderStatusCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: analyticsData.orderStatus.labels,
+                    datasets: [{
+                        data: analyticsData.orderStatus.data,
+                        backgroundColor: [
+                            'rgba(75, 192, 192, 0.8)',
+                            'rgba(255, 205, 86, 0.8)',
+                            'rgba(255, 99, 132, 0.8)',
+                            'rgba(54, 162, 235, 0.8)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+
+            // Top Items Chart
+            const topItemsCtx = document.getElementById('topItemsChart').getContext('2d');
+            charts.topItems = new Chart(topItemsCtx, {
+                type: 'bar',
+                data: {
+                    labels: analyticsData.topItems.labels,
+                    datasets: [{
+                        label: 'Orders',
+                        data: analyticsData.topItems.data,
+                        backgroundColor: 'rgba(54, 162, 235, 0.8)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Peak Hours Chart
+            const peakHoursCtx = document.getElementById('peakHoursChart').getContext('2d');
+            charts.peakHours = new Chart(peakHoursCtx, {
+                type: 'bar',
+                data: {
+                    labels: analyticsData.peakHours.labels,
+                    datasets: [{
+                        label: 'Orders (%)',
+                        data: analyticsData.peakHours.data,
+                        backgroundColor: 'rgba(255, 159, 64, 0.8)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        function loadRestaurantPerformance() {
+            const tableBody = document.getElementById('restaurant-performance-table');
+            tableBody.innerHTML = restaurantPerformance.map(restaurant => `
+                <tr>
+                    <td>${restaurant.name}</td>
+                    <td>${restaurant.orders}</td>
+                    <td>$${restaurant.revenue.toLocaleString()}</td>
+                    <td>
+                        <div class="text-warning">
+                            ${'<i class="fas fa-star"></i>'.repeat(Math.floor(restaurant.rating))}
+                        </div>
+                        ${restaurant.rating}
+                    </td>
+                    <td>
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar bg-success" style="width: ${restaurant.completion}%">
+                                ${restaurant.completion}%
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge bg-${restaurant.status === 'active' ? 'success' : 'secondary'}">
+                            ${restaurant.status}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateMetrics() {
+            // Update metrics based on current date range
+            const metrics = getMetricsForDateRange(currentDateRange);
+            
+            document.getElementById('total-revenue').textContent = `$${metrics.revenue.toLocaleString()}`;
+            document.getElementById('total-orders').textContent = metrics.orders.toLocaleString();
+            document.getElementById('avg-order-value').textContent = `$${metrics.avgOrderValue.toFixed(2)}`;
+            document.getElementById('customer-satisfaction').textContent = metrics.rating.toFixed(1);
+        }
+
+        function getMetricsForDateRange(range) {
+            // Sample metrics for different date ranges
+            const metrics = {
+                today: { revenue: 1250, orders: 45, avgOrderValue: 27.78, rating: 4.6 },
+                week: { revenue: 8750, orders: 315, avgOrderValue: 27.78, rating: 4.5 },
+                month: { revenue: 45230, orders: 1247, avgOrderValue: 36.35, rating: 4.5 },
+                year: { revenue: 542760, orders: 14964, avgOrderValue: 36.35, rating: 4.4 }
+            };
+            return metrics[range] || metrics.month;
+        }
+
+        function setDateRange(range) {
+            currentDateRange = range;
+            
+            // Update active button
+            document.querySelectorAll('.btn-group .btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update charts and metrics
+            updateChartsForDateRange(range);
+            updateMetrics();
+        }
+
+        function updateChartsForDateRange(range) {
+            // In a real app, this would fetch new data from the server
+            // For now, we'll just update the existing charts with sample data
+            console.log(`Updating charts for date range: ${range}`);
+            
+            // Update revenue chart
+            const newRevenueData = getRevenueDataForRange(range);
+            charts.revenue.data.datasets[0].data = newRevenueData;
+            charts.revenue.update();
+        }
+
+        function getRevenueDataForRange(range) {
+            // Sample data for different ranges
+            const data = {
+                today: [1200, 1350, 1100, 1400, 1300, 1250],
+                week: [1200, 1350, 1100, 1400, 1300, 1250, 1200],
+                month: [12000, 15000, 18000, 22000, 25000, 28000],
+                year: [120000, 150000, 180000, 220000, 250000, 280000]
+            };
+            return data[range] || data.month;
+        }
+
+        function exportReport() {
+            // In a real app, this would generate and download a report
+            alert('Report export functionality would be implemented here!');
+        }
+
+        function printReport() {
+            window.print();
+        }
+
+        // Auto-refresh data every 5 minutes
+        setInterval(() => {
+            updateMetrics();
+            console.log('Analytics data refreshed');
+        }, 300000);
+    </script>
+</body>
+</html>

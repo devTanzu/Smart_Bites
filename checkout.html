@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Smart Bites</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+    <style>
+        .alert-sm {
+            padding: 0.5rem;
+            font-size: 0.875rem;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-utensils me-2"></i>Smart Bites
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="menu.html">Back to Menu</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Section -->
+    <div class="container mt-4">
+        <div class="row">
+            <!-- Order Summary -->
+            <div class="col-lg-4 mb-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-shopping-cart me-2"></i>Order Summary
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="order-items">
+                            <!-- Order items will be displayed here -->
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal:</span>
+                            <span>$<span id="subtotal">0.00</span></span>
+                        </div>
+                        
+                        <!-- Coupon Section -->
+                        <div class="mb-3">
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="couponCode" placeholder="Enter coupon code">
+                                <button class="btn btn-outline-primary" type="button" onclick="applyCoupon()">
+                                    <i class="fas fa-tag me-1"></i>Apply
+                                </button>
+                            </div>
+                            <div id="coupon-message" class="mt-2"></div>
+                        </div>
+                        
+                        <div id="discount-row" class="d-flex justify-content-between mb-2" style="display: none;">
+                            <span>Discount:</span>
+                            <span class="text-success">-$<span id="discount-amount">0.00</span></span>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Delivery Fee:</span>
+                            <span>$<span id="delivery-fee">2.99</span></span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tax (8.5%):</span>
+                            <span>$<span id="tax">0.00</span></span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between fw-bold">
+                            <span>Total:</span>
+                            <span>$<span id="grand-total">0.00</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checkout Form -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-credit-card me-2"></i>Complete Your Order
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="checkout-form">
+                            <!-- Delivery Information -->
+                            <h6 class="mb-3">
+                                <i class="fas fa-truck me-2"></i>Delivery Information
+                            </h6>
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" name="firstName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" name="lastName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label for="address" class="form-label">Delivery Address</label>
+                                    <textarea class="form-control" id="address" name="address" rows="3" required></textarea>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="city" class="form-label">City</label>
+                                    <input type="text" class="form-control" id="city" name="city" required>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="state" class="form-label">State</label>
+                                    <input type="text" class="form-control" id="state" name="state" required>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <label for="zipCode" class="form-label">ZIP Code</label>
+                                    <input type="text" class="form-control" id="zipCode" name="zipCode" required>
+                                </div>
+                            </div>
+
+                            <!-- Payment Method -->
+                            <h6 class="mb-3">
+                                <i class="fas fa-credit-card me-2"></i>Payment Method
+                            </h6>
+                            <div class="mb-4">
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="creditCard" value="credit-card" checked>
+                                    <label class="form-check-label" for="creditCard">
+                                        <i class="fas fa-credit-card me-2"></i>Credit/Debit Card
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="paypal" value="paypal">
+                                    <label class="form-check-label" for="paypal">
+                                        <i class="fab fa-paypal me-2"></i>PayPal
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="cash" value="cash">
+                                    <label class="form-check-label" for="cash">
+                                        <i class="fas fa-money-bill-wave me-2"></i>Cash on Delivery
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Credit Card Details (shown when credit card is selected) -->
+                            <div id="credit-card-details" class="mb-4">
+                                <div class="row">
+                                    <div class="col-12 mb-3">
+                                        <label for="cardNumber" class="form-label">Card Number</label>
+                                        <input type="text" class="form-control" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="expiryDate" class="form-label">Expiry Date</label>
+                                        <input type="text" class="form-control" id="expiryDate" name="expiryDate" placeholder="MM/YY">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="cvv" class="form-label">CVV</label>
+                                        <input type="text" class="form-control" id="cvv" name="cvv" placeholder="123">
+                                    </div>
+                                    <div class="col-12 mb-3">
+                                        <label for="cardName" class="form-label">Name on Card</label>
+                                        <input type="text" class="form-control" id="cardName" name="cardName">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Special Instructions -->
+                            <div class="mb-4">
+                                <label for="instructions" class="form-label">Special Instructions (Optional)</label>
+                                <textarea class="form-control" id="instructions" name="instructions" rows="3" placeholder="Any special delivery instructions or dietary requirements..."></textarea>
+                            </div>
+
+                            <!-- Terms and Conditions -->
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="terms" name="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        I agree to the <a href="#" class="text-decoration-none">Terms and Conditions</a> and 
+                                        <a href="#" class="text-decoration-none">Privacy Policy</a>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Place Order Button -->
+                            <button type="submit" class="btn btn-success btn-lg w-100">
+                                <i class="fas fa-check me-2"></i>Place Order
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal fade" id="orderConfirmationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-check-circle me-2"></i>Order Placed Successfully!
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <i class="fas fa-check-circle fa-4x text-success mb-3"></i>
+                    <h4>Thank you for your order!</h4>
+                    <p class="text-muted">Your order has been placed successfully. You will receive a confirmation email shortly.</p>
+                    <div class="alert alert-info">
+                        <strong>Order Number:</strong> <span id="order-number">#12345</span><br>
+                        <strong>Estimated Delivery:</strong> <span id="estimated-delivery">30-45 minutes</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continue Shopping</button>
+                    <button type="button" class="btn btn-primary" onclick="trackOrder()">
+                        <i class="fas fa-map-marker-alt me-2"></i>Track Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let cart = JSON.parse(localStorage.getItem('smartBitesCart')) || [];
+        const deliveryFee = 2.99;
+        const taxRate = 0.085;
+        let appliedCoupon = null;
+        
+        // Sample coupons data (in real app, this would come from the server)
+        const availableCoupons = [
+            {
+                code: 'WELCOME10',
+                description: 'Welcome discount - 10% off your first order',
+                type: 'percentage',
+                value: 10,
+                maxDiscount: 10,
+                minOrder: 20,
+                usageLimit: 1,
+                isActive: true
+            },
+            {
+                code: 'SAVE5',
+                description: 'Save tk5 on orders over tk30',
+                type: 'fixed',
+                value: 5,
+                maxDiscount: 5,
+                minOrder: 30,
+                usageLimit: 100,
+                isActive: true
+            },
+            {
+                code: 'FREEDELIVERY',
+                description: 'Free delivery on orders over tk50',
+                type: 'fixed',
+                value: 2.99,
+                maxDiscount: 2.99,
+                minOrder: 50,
+                isActive: true
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if cart is empty
+            if (cart.length === 0) {
+                alert('Your cart is empty! Please add some items before checkout.');
+                window.location.href = 'menu.html';
+                return;
+            }
+
+            // Check if user is logged in
+            const user = JSON.parse(localStorage.getItem('smartBitesUser'));
+            if (user && user.loggedIn) {
+                // Pre-fill user information
+                document.getElementById('firstName').value = user.name.split(' ')[0] || '';
+                document.getElementById('lastName').value = user.name.split(' ')[1] || '';
+                document.getElementById('email').value = user.email || '';
+            }
+
+            displayOrderSummary();
+            calculateTotals();
+            setupPaymentMethodToggle();
+            setupFormValidation();
+        });
+
+        function displayOrderSummary() {
+            const orderItems = document.getElementById('order-items');
+            orderItems.innerHTML = cart.map(item => `
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="d-flex align-items-center">
+                        <img src="${item.image}" alt="${item.name}" style="width: 40px; height: 40px; object-fit: cover;" class="rounded me-2">
+                        <div>
+                            <h6 class="mb-0">${item.name}</h6>
+                            <small class="text-muted">Qty: ${item.quantity}</small>
+                        </div>
+                    </div>
+                    <span>$${(item.price * item.quantity).toFixed(2)}</span>
+                </div>
+            `).join('');
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // Calculate discount
+            let discount = 0;
+            if (appliedCoupon) {
+                if (appliedCoupon.type === 'percentage') {
+                    discount = (subtotal * appliedCoupon.value / 100);
+                    if (appliedCoupon.maxDiscount) {
+                        discount = Math.min(discount, appliedCoupon.maxDiscount);
+                    }
+                } else {
+                    discount = appliedCoupon.value;
+                }
+            }
+            
+            const discountedSubtotal = subtotal - discount;
+            const tax = discountedSubtotal * taxRate;
+            const grandTotal = discountedSubtotal + deliveryFee + tax;
+
+            document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+            document.getElementById('tax').textContent = tax.toFixed(2);
+            document.getElementById('grand-total').textContent = grandTotal.toFixed(2);
+            
+            // Update discount display
+            if (appliedCoupon) {
+                document.getElementById('discount-row').style.display = 'flex';
+                document.getElementById('discount-amount').textContent = discount.toFixed(2);
+            } else {
+                document.getElementById('discount-row').style.display = 'none';
+            }
+        }
+        
+        function applyCoupon() {
+            const couponCode = document.getElementById('couponCode').value.trim().toUpperCase();
+            const messageDiv = document.getElementById('coupon-message');
+            
+            if (!couponCode) {
+                showCouponMessage('Please enter a coupon code', 'warning');
+                return;
+            }
+            
+            const coupon = availableCoupons.find(c => c.code === couponCode && c.isActive);
+            if (!coupon) {
+                showCouponMessage('Invalid or expired coupon code', 'danger');
+                return;
+            }
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // Check minimum order requirement
+            if (subtotal < coupon.minOrder) {
+                showCouponMessage(`Minimum order amount of $${coupon.minOrder} required`, 'warning');
+                return;
+            }
+            
+            // Apply coupon
+            appliedCoupon = coupon;
+            showCouponMessage(`Coupon applied! ${coupon.description}`, 'success');
+            document.getElementById('couponCode').value = couponCode;
+            document.getElementById('couponCode').disabled = true;
+            
+            // Add remove coupon button
+            const applyBtn = document.querySelector('button[onclick="applyCoupon()"]');
+            applyBtn.innerHTML = '<i class="fas fa-times me-1"></i>Remove';
+            applyBtn.onclick = removeCoupon;
+            applyBtn.className = 'btn btn-outline-danger';
+            
+            calculateTotals();
+        }
+        
+        function removeCoupon() {
+            appliedCoupon = null;
+            document.getElementById('couponCode').value = '';
+            document.getElementById('couponCode').disabled = false;
+            document.getElementById('coupon-message').innerHTML = '';
+            
+            // Reset apply button
+            const applyBtn = document.querySelector('button[onclick="removeCoupon()"]');
+            applyBtn.innerHTML = '<i class="fas fa-tag me-1"></i>Apply';
+            applyBtn.onclick = applyCoupon;
+            applyBtn.className = 'btn btn-outline-primary';
+            
+            calculateTotals();
+        }
+        
+        function showCouponMessage(message, type) {
+            const messageDiv = document.getElementById('coupon-message');
+            messageDiv.innerHTML = `<div class="alert alert-${type} alert-sm">${message}</div>`;
+        }
+
+        function setupPaymentMethodToggle() {
+            const creditCardRadio = document.getElementById('creditCard');
+            const creditCardDetails = document.getElementById('credit-card-details');
+
+            // Show/hide credit card details based on selection
+            function toggleCreditCardDetails() {
+                creditCardDetails.style.display = creditCardRadio.checked ? 'block' : 'none';
+            }
+
+            creditCardRadio.addEventListener('change', toggleCreditCardDetails);
+            document.getElementById('paypal').addEventListener('change', toggleCreditCardDetails);
+            document.getElementById('cash').addEventListener('change', toggleCreditCardDetails);
+
+            // Initial state
+            toggleCreditCardDetails();
+        }
+
+        function setupFormValidation() {
+            const checkoutForm = document.getElementById('checkout-form');
+            
+            checkoutForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
+                submitBtn.disabled = true;
+                
+                // Simulate order processing
+                setTimeout(() => {
+                    // Generate random order number
+                    const orderNumber = '#' + Math.floor(Math.random() * 90000) + 10000;
+                    document.getElementById('order-number').textContent = orderNumber;
+                    
+                    // Clear cart
+                    localStorage.removeItem('smartBitesCart');
+                    
+                    // Show confirmation modal
+                    const modal = new bootstrap.Modal(document.getElementById('orderConfirmationModal'));
+                    modal.show();
+                    
+                    // Reset form
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 2000);
+            });
+        }
+
+        function trackOrder() {
+            // In a real app, this would redirect to an order tracking page
+            alert('Order tracking feature would be implemented here!');
+        }
+
+        // Card number formatting
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        });
+
+        // Expiry date formatting
+        document.getElementById('expiryDate').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // CVV formatting
+        document.getElementById('cvv').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            e.target.value = value.substring(0, 4);
+        });
+    </script>
+</body>
+</html> 

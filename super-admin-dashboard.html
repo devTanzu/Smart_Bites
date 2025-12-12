@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Dashboard - Smart Bites</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-utensils me-2"></i>Smart Bites
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link active" href="super-admin-dashboard.php">Dashboard</a>
+                <a class="nav-link" href="super-admin-profile-settings.php">Profile Settings</a>
+                <a class="nav-link" href="logout.php">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">Super Admin Dashboard</h1>
+                
+                <!-- System Overview Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-2">
+                        <div class="card text-white bg-primary">
+                            <div class="card-body text-center">
+                                <h4 id="total-users">-</h4>
+                                <p>Total Users</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-success">
+                            <div class="card-body text-center">
+                                <h4 id="total-customers">-</h4>
+                                <p>Customers</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white bg-info">
+                            <div class="card-body text-center">
+                                <h4 id="total-delivery">-</h4>
+                                <p>Delivery Persons</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="card text-white bg-warning">
+                            <div class="card-body text-center">
+                                <h4 id="total-active">-</h4>
+                                <p>Active Users</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="card text-white bg-secondary">
+                            <div class="card-body text-center">
+                                <h4 id="total-restaurants">-</h4>
+                                <p>Restaurants</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <ul class="nav nav-tabs" id="adminTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="users-tab" data-bs-toggle="tab" data-bs-target="#users" type="button" role="tab">User Management</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="restaurants-tab" data-bs-toggle="tab" data-bs-target="#restaurants" type="button" role="tab">Restaurants</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="analytics-tab" data-bs-toggle="tab" data-bs-target="#analytics" type="button" role="tab">Analytics</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings" type="button" role="tab">Settings</button>
+                    </li>
+                </ul>
+
+                <!-- Tab Content -->
+                <div class="tab-content" id="adminTabContent">
+                    <!-- User Management Tab -->
+                    <div class="tab-pane fade show active" id="users" role="tabpanel">
+                        <div class="card mt-3">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5>User Management</h5>
+                                <div class="input-group" style="width: 300px;">
+                                    <input type="text" class="form-control" id="user-search" placeholder="Search users by name or email...">
+                                    <button class="btn btn-outline-secondary" type="button" onclick="clearUserSearch()">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Name</th>
+                                                <th>Email</th>
+                                                <th>Role</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="users-table">
+                                            <!-- Users will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+
+                    <!-- Restaurants Tab -->
+                    <div class="tab-pane fade" id="restaurants" role="tabpanel">
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                <h5>Restaurant Management</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row mb-3">
+                                    <div class="col-md-3">
+                                        <div class="card text-white bg-success">
+                                            <div class="card-body text-center">
+                                                <h4 id="restaurant-orders">0</h4>
+                                                <small>Total Orders</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card text-white bg-info">
+                                            <div class="card-body text-center">
+                                                <h4 id="restaurant-revenue">tk0.00</h4>
+                                                <small>Total Revenue</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card text-white bg-primary">
+                                            <div class="card-body text-center">
+                                                <h4 id="restaurant-rating">N/A</h4>
+                                                <small>Avg Rating</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card text-white bg-warning">
+                                            <div class="card-body text-center">
+                                                <h4 id="restaurant-reviews">0</h4>
+                                                <small>Total Reviews</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Restaurant Name</th>
+                                                <th>Status</th>
+                                                <th>Rating</th>
+                                                <th>Orders</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="restaurants-table">
+                                                                    <!-- Restaurant data will be loaded dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Tab -->
+                    <div class="tab-pane fade" id="analytics" role="tabpanel">
+                        
+                        <!-- Restaurant Revenue Analytics -->
+                        <div class="row mt-3">
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5>Restaurant Revenue Analytics</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row text-center">
+                                            <div class="col-md-3">
+                                                <div class="card border-success">
+                                                    <div class="card-body">
+                                                        <h4 class="text-success" id="analytics-revenue-total">tk0</h4>
+                                                        <p class="mb-0">Total Revenue</p>
+                                                        <small class="text-muted">This Month</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="card border-primary">
+                                                    <div class="card-body">
+                                                        <h4 class="text-primary" id="analytics-revenue-commission">tk0</h4>
+                                                        <p class="mb-0">Commission Earned</p>
+                                                        <small class="text-muted">15% of total</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="card border-info">
+                                                    <div class="card-body">
+                                                        <h4 class="text-info" id="analytics-total-orders">0</h4>
+                                                        <p class="mb-0">Total Orders</p>
+                                                        <small class="text-muted">This Month</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="card border-warning">
+                                                    <div class="card-body">
+                                                        <h4 class="text-warning" id="analytics-avg-order">tk0</h4>
+                                                        <p class="mb-0">Avg Order Value</p>
+                                                        <small class="text-muted">Per Order</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-3">
+                            <div class="col-md-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5>System Statistics</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="system-stats">
+                                            <!-- System stats will be loaded here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Settings Tab -->
+                    <div class="tab-pane fade" id="settings" role="tabpanel">
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                <h5>Platform Settings</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h6>General Settings</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Platform Name</label>
+                                                    <input type="text" class="form-control" id="platformName" value="Smart Bites">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Support Email</label>
+                                                    <input type="email" class="form-control" id="supportEmail" value="support@smartbites.com">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Phone Number</label>
+                                                    <input type="tel" class="form-control" id="contactPhone" value="+1 (555) 123-4567">
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Address</label>
+                                                    <textarea class="form-control" id="platformAddress" rows="2">123 Food Street, Cuisine City, CC 12345</textarea>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Operating Hours</label>
+                                                    <div class="row">
+                                                        <div class="col-6">
+                                                            <input type="time" class="form-control" id="operatingFrom" value="08:00">
+                                                        </div>
+                                                        <div class="col-6">
+                                                            <input type="time" class="form-control" id="operatingTo" value="23:00">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <button class="btn btn-primary btn-sm" onclick="saveGeneralSettings()">Save Changes</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h6>Notification Settings</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="form-check mb-3">
+                                                    <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                                                    <label class="form-check-label" for="emailNotifications">
+                                                        Email Notifications
+                                                    </label>
+                                                </div>
+                                                <div class="form-check mb-3">
+                                                    <input class="form-check-input" type="checkbox" id="smsNotifications">
+                                                    <label class="form-check-label" for="smsNotifications">
+                                                        SMS Notifications
+                                                    </label>
+                                                </div>
+                                                <div class="form-check mb-3">
+                                                    <input class="form-check-input" type="checkbox" id="pushNotifications" checked>
+                                                    <label class="form-check-label" for="pushNotifications">
+                                                        Push Notifications
+                                                    </label>
+                                                </div>
+                                                <button class="btn btn-primary btn-sm" onclick="saveNotificationSettings()">Update Notifications</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Restaurant Details Modal -->
+    <div class="modal fade" id="restaurantDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Smart Bites Restaurant Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card border-0">
+                                <div class="card-body">
+                                    <h6 class="card-title text-primary">Basic Information</h6>
+                                    <p><strong>Name:</strong> Smart Bites</p>
+                                    <p><strong>Status:</strong> <span class="badge bg-success">Active</span></p>
+                                    <p><strong>Rating:</strong> <span id="modal-restaurant-rating">Loading...</span></p>
+                                    <p><strong>Total Reviews:</strong> <span id="modal-restaurant-reviews">Loading...</span></p>
+                                    <p><strong>Total Orders:</strong> <span id="modal-restaurant-orders">Loading...</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-0">
+                                <div class="card-body">
+                                    <h6 class="card-title text-primary">Contact Information</h6>
+                                    <p><strong>Address:</strong> 123 Food Street, Cuisine City</p>
+                                    <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                                    <p><strong>Email:</strong> info@smartbites.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal fade" id="editProfileModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editProfileForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" value="Jannatul Ferdues" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" value="Kely" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" value="jannatulferdues2022@gmail.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="phone" placeholder="Enter your phone number">
+                        </div>
+                        <div class="mb-3">
+                            <label for="address" class="form-label">Address</label>
+                            <textarea class="form-control" id="address" rows="3" placeholder="Enter your address"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Password Modal -->
+    <div class="modal fade" id="resetPasswordModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Reset Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="resetPasswordForm">
+                        <div class="mb-3">
+                            <label for="currentPassword" class="form-label">Current Password</label>
+                            <input type="password" class="form-control" id="currentPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newPassword" class="form-label">New Password</label>
+                            <input type="password" class="form-control" id="newPassword" required>
+                            <div class="form-text">Password must be at least 8 characters long</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirm New Password</label>
+                            <input type="password" class="form-control" id="confirmPassword" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveNewPassword()">Reset Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal fade" id="addUserModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New User</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addUserForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="userFirstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="userFirstName" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="userLastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="userLastName" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="userEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userRole" class="form-label">Role</label>
+                            <select class="form-select" id="userRole" required>
+                                <option value="">Select Role</option>
+                                <option value="customer">Customer</option>
+                                <option value="restaurant_admin">Restaurant Admin</option>
+                                <option value="delivery_person">Delivery Person</option>
+                                <option value="super_admin">Super Admin</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveUser()">Save User</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Real data will be loaded from API
+        let users = [];
+        let restaurants = [];
+        let deliveryPersons = [];
+
+        let restaurantData = null;
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize everything when page loads
+            loadUsers();
+            loadRestaurantData();
+            
+            // Update system stats
+            loadSystemStats();
+            
+            // Add event listener for restaurants tab to ensure data loads when tab is clicked
+            document.getElementById('restaurants-tab').addEventListener('click', function() {
+                console.log('Restaurants tab clicked, loading fresh data...');
+                loadRestaurantData();
+            });
+            
+            // Add event listener for analytics tab to load analytics data
+            document.getElementById('analytics-tab').addEventListener('click', function() {
+                console.log('Analytics tab clicked, loading analytics data...');
+                loadAnalytics();
+            });
+            
+            // Load analytics data on page load
+            loadAnalytics();
+            
+            // Start auto-refresh for real-time updates
+            startAutoRefresh();
+            // Auto-refresh rating data every 30 seconds
+            setInterval(function() {
+                if (restaurantData) {
+                    loadRestaurantStats();
+                }
+            }, 30000);
+        }); 
+
+        // Load users from API
+        async function loadUsers() {
+            try {
+                console.log('Loading users from API...');
+                const response = await fetch('php/api/users.php');
+                console.log('Response status:', response.status);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('API response:', data);
+                
+                if (data.success) {
+                    users = data.users;
+                    console.log('Users loaded:', users);
+                    displayUsers();
+                    loadDeliveryPersons();
+                    loadCustomers();
+                    loadSystemStats();
+                    
+                    // Setup search functionality after users are loaded
+                    setupSearchFunctionality();
+                } else {
+                    console.error('Failed to load users:', data.error);
+                    alert('Failed to load users: ' + data.error);
+                }
+            } catch (error) {
+                console.error('Error loading users:', error);
+                alert('Error loading users: ' + error.message);
+            }
+        }
+
+        // Display users in table
+        function displayUsers() {
+            const tableBody = document.getElementById('users-table');
+            tableBody.innerHTML = users.map(user => `
+                <tr>
+                    <td>${user.id}</td>
+                    <td>${user.first_name} ${user.last_name}</td>
+                    <td>${user.email}</td>
+                    <td><span class="badge bg-${getRoleColor(user.role)}">${user.role.replace('_', ' ')}</span></td>
+                    <td><span class="badge bg-${user.is_blocked ? 'danger' : 'success'}">${user.is_blocked ? 'Blocked' : 'Active'}</span></td>
+                    <td>
+                        
+                        <button class="btn btn-sm btn-${user.is_blocked ? 'success' : 'warning'}" onclick="toggleUserStatus(${user.id}, ${user.is_blocked})">
+                            ${user.is_blocked ? 'Unblock' : 'Block'}
+                        </button>
+                        
+                    </td>
+                </tr>
+            `).join('');
+            
+            // Update card counts
+            updateCardCounts();
+            
+            // Update restaurant count after user data loads
+            updateRestaurantCount();
+        }
+
+        // Update the overview card counts
+        function updateCardCounts() {
+            const totalUsers = users.length || 0;
+            const activeUsers = users.filter(u => !u.is_blocked).length || 0;
+            const customers = users.filter(u => u.role === 'customer').length || 0;
+            const deliveryPersons = users.filter(u => u.role === 'delivery_person').length || 0;
+            
+            // Update dashboard overview cards - check if elements exist
+            const totalUsersEl = document.getElementById('total-users');
+            const totalCustomersEl = document.getElementById('total-customers');
+            const totalDeliveryEl = document.getElementById('total-delivery');
+            const totalActiveEl = document.getElementById('total-active');
+            
+            if (totalUsersEl) totalUsersEl.textContent = totalUsers;
+            if (totalCustomersEl) totalCustomersEl.textContent = customers;
+            if (totalDeliveryEl) totalDeliveryEl.textContent = deliveryPersons;
+            if (totalActiveEl) totalActiveEl.textContent = activeUsers;
+            
+            // Update analytics tab cards with same data - check if elements exist
+            const analyticsUsersEl = document.getElementById('analytics-total-users');
+            const analyticsCustomersEl = document.getElementById('analytics-customers');
+            const analyticsDeliveryEl = document.getElementById('analytics-delivery');
+            const analyticsActiveEl = document.getElementById('analytics-active');
+            const analyticsRestaurantsEl = document.getElementById('analytics-restaurants');
+            
+            if (analyticsUsersEl) analyticsUsersEl.textContent = totalUsers;
+            if (analyticsCustomersEl) analyticsCustomersEl.textContent = customers;
+            if (analyticsDeliveryEl) analyticsDeliveryEl.textContent = deliveryPersons;
+            if (analyticsActiveEl) analyticsActiveEl.textContent = activeUsers;
+            if (analyticsRestaurantsEl) analyticsRestaurantsEl.textContent = restaurantData ? 1 : 0;
+            
+            // Update system stats
+            loadSystemStats();
+        }
+
+
+
+        // Load restaurant data from API - only Smart Bites
+        async function loadRestaurantData() {
+            try {
+                const response = await fetch('php/api/restaurants.php?action=get_smart_bites');
+                const data = await response.json();
+                
+                if (data.success && data.restaurant) {
+                    restaurantData = data.restaurant;
+                    console.log('Using restaurant:', restaurantData); // Debug log
+                    
+                    // Explicitly parse the values
+                    restaurantData.total_orders = parseInt(restaurantData.total_orders || 0, 10);
+                    restaurantData.total_revenue = parseFloat(restaurantData.total_revenue || 0).toFixed(2);
+                    restaurantData.avg_rating = parseFloat(restaurantData.avg_rating || 0).toFixed(1);
+                    restaurantData.total_reviews = parseInt(restaurantData.total_reviews || 0, 10);
+                    
+                    console.log('Restaurant data with parsed values:', restaurantData);
+                    
+                    // No need for separate API call, use the data we already have
+                    window.realTimeStats = {
+                        orders: restaurantData.total_orders,
+                        revenue: restaurantData.total_revenue,
+                        rating: restaurantData.avg_rating,
+                        totalReviews: restaurantData.total_reviews
+                    };
+                    
+                    // Directly update the restaurant stats cards here
+                    document.getElementById('restaurant-orders').textContent = restaurantData.total_orders;
+                    document.getElementById('restaurant-revenue').textContent = 'tk' + restaurantData.total_revenue;
+                    document.getElementById('restaurant-rating').textContent = restaurantData.avg_rating;
+                    document.getElementById('restaurant-reviews').textContent = restaurantData.total_reviews;
+                    
+                    displayRestaurantData();
+                    updateRestaurantCount();
+                } else {
+                    console.log('No Smart Bites restaurant found');
+                    displayNoRestaurantData();
+                    updateRestaurantCount();
+                }
+            } catch (error) {
+                console.error('Error loading restaurant data:', error);
+                displayNoRestaurantData();
+                updateRestaurantCount();
+            }
+        }
+        
+        // Load real-time statistics
+        async function loadRealTimeStats() {
+            try {
+                // Load order statistics
+                const orderResponse = await fetch('php/api/orders.php?action=get_restaurant_stats&restaurant_id=1');
+                const orderData = await orderResponse.json();
+                
+                // Load review statistics  
+                const reviewResponse = await fetch('php/api/reviews.php?action=get_average_rating');
+                const reviewData = await reviewResponse.json();
+                
+                // Store real-time data
+                window.realTimeStats = {
+                    orders: orderData.success ? orderData.stats.total_orders : 0,
+                    revenue: orderData.success ? orderData.stats.total_revenue : '0.00',
+                    rating: reviewData.success && reviewData.total_reviews > 0 ? reviewData.avg_rating : null,
+                    totalReviews: reviewData.success ? reviewData.total_reviews : 0
+                };
+                
+                console.log('Real-time stats loaded:', window.realTimeStats);
+                
+            } catch (error) {
+                console.error('Error loading real-time stats:', error);
+                // Set default values on error
+                window.realTimeStats = {
+                    orders: 0,
+                    revenue: '0.00', 
+                    rating: null,
+                    totalReviews: 0
+                };
+            }
+        }
+
+        function displayRestaurantData() {
+            if (!restaurantData) return;
+            
+            console.log('Displaying restaurant data:', restaurantData); // Debug log
+            
+            // Extract stats directly from restaurantData with explicit type conversion
+            const stats = { 
+                orders: parseInt(restaurantData.total_orders || 0, 10), 
+                revenue: parseFloat(restaurantData.total_revenue || 0).toFixed(2), 
+                rating: parseFloat(restaurantData.avg_rating || 0).toFixed(1), 
+                totalReviews: parseInt(restaurantData.total_reviews || 0, 10) 
+            };
+            
+            console.log('Parsed stats for display:', stats);
+            
+            const tableBody = document.getElementById('restaurants-table');
+            tableBody.innerHTML = `
+                <tr>
+                    <td>${restaurantData.id || 1}</td>
+                    <td>${restaurantData.name || 'Smart Bites'}</td>
+                    <td><span class="badge bg-${restaurantData.is_active ? 'success' : 'danger'}">${restaurantData.is_active ? 'Active' : 'Inactive'}</span></td>
+                    <td>${stats.rating > 0 ? stats.rating + ' ⭐' : '<span class="text-muted">No ratings yet</span>'}</td>
+                    <td>${stats.totalReviews}</td>
+                    <td>
+                        <button class="btn btn-sm btn-info" onclick="viewRestaurantDetails()">View</button>
+                    </td>
+                </tr>
+            `;
+            
+            // Update the restaurant management card data directly
+            updateRestaurantCardStats(stats);
+            
+            // Update dashboard cards with real-time data
+            updateDashboardCards(stats);
+        }
+        
+        // New function to explicitly update the restaurant management card stats
+        function updateRestaurantCardStats(stats) {
+            console.log('Updating restaurant cards with stats:', stats);
+            
+            // Force numerical conversions to ensure correct display
+            const formattedStats = {
+                orders: parseInt(stats.orders || 0, 10),
+                revenue: parseFloat(stats.revenue || 0).toFixed(2),
+                rating: parseFloat(stats.rating || 0).toFixed(1),
+                totalReviews: parseInt(stats.totalReviews || 0, 10)
+            };
+            
+            console.log('Formatted stats for display:', formattedStats);
+            
+            // Update restaurant review cards - get references once
+            const restaurantOrdersEl = document.getElementById('restaurant-orders');
+            const restaurantRevenueEl = document.getElementById('restaurant-revenue');
+            const restaurantRatingEl = document.getElementById('restaurant-rating');
+            const restaurantReviewsEl = document.getElementById('restaurant-reviews');
+            
+            // Always update the elements, forcing an update even if the elements aren't visible yet
+            if (restaurantOrdersEl) restaurantOrdersEl.textContent = formattedStats.orders;
+            if (restaurantRevenueEl) restaurantRevenueEl.textContent = 'tk' + formattedStats.revenue;
+            if (restaurantRatingEl) restaurantRatingEl.textContent = formattedStats.rating > 0 ? formattedStats.rating : 'N/A';
+            if (restaurantReviewsEl) restaurantReviewsEl.textContent = formattedStats.totalReviews;
+            
+            // Direct DOM manipulation as a fallback
+            try {
+                const orderElements = document.querySelectorAll('#restaurant-orders');
+                const revenueElements = document.querySelectorAll('#restaurant-revenue');
+                const ratingElements = document.querySelectorAll('#restaurant-rating');
+                const reviewsElements = document.querySelectorAll('#restaurant-reviews');
+                
+                orderElements.forEach(el => el.textContent = formattedStats.orders);
+                revenueElements.forEach(el => el.textContent = 'tk' + formattedStats.revenue);
+                ratingElements.forEach(el => el.textContent = formattedStats.rating > 0 ? formattedStats.rating : 'N/A');
+                reviewsElements.forEach(el => el.textContent = formattedStats.totalReviews);
+            } catch (e) {
+                console.error('Error updating restaurant card stats directly:', e);
+            }
+            
+            // Also update the modal data if shown
+            const modalRatingEl = document.getElementById('modal-restaurant-rating');
+            const modalReviewsEl = document.getElementById('modal-restaurant-reviews');
+            const modalOrdersEl = document.getElementById('modal-restaurant-orders');
+            
+            if (modalRatingEl) modalRatingEl.textContent = stats.rating > 0 ? stats.rating + ' ⭐' : 'No ratings yet';
+            if (modalReviewsEl) modalReviewsEl.textContent = stats.totalReviews;
+            if (modalOrdersEl) modalOrdersEl.textContent = stats.orders;
+        }
+
+        // Update dashboard cards with real-time statistics
+        function updateDashboardCards(stats) {
+            // Update restaurant management cards
+            const totalOrdersCard = document.querySelector('#total-orders');
+            const totalRevenueCard = document.querySelector('#total-revenue');
+            const avgRatingCard = document.querySelector('#avg-rating');
+            const totalReviewsCard = document.querySelector('#total-reviews');
+            
+            if (totalOrdersCard) totalOrdersCard.textContent = stats.orders;
+            if (totalRevenueCard) totalRevenueCard.textContent = 'tk' + stats.revenue;
+            if (avgRatingCard) avgRatingCard.textContent = stats.rating ? stats.rating + ' ⭐' : '-';
+            if (totalReviewsCard) totalReviewsCard.textContent = stats.totalReviews;
+        }
+        
+        function displayNoRestaurantData() {
+            const tableBody = document.getElementById('restaurants-table');
+            tableBody.innerHTML = `
+                <tr>
+                    <td>1</td>
+                    <td>Smart Bites</td>
+                    <td><span class="badge bg-success">Active</span></td>
+                    <td><span class="text-muted">No ratings yet</span></td>
+                    <td>0</td>
+                    <td>
+                        <button class="btn btn-sm btn-info" onclick="viewRestaurantDetails()">View</button>
+                    </td>
+                </tr>
+            `;
+        }
+
+        // Add auto-refresh functionality
+        function startAutoRefresh() {
+            setInterval(async () => {
+                console.log('Auto-refreshing restaurant data...');
+                await loadRestaurantData(); // This loads fresh data and updates the UI
+                await loadAnalytics(); // Also refresh analytics data
+            }, 30000); // Refresh every 30 seconds
+        }
+        
+        // Load analytics data from API
+        async function loadAnalytics() {
+            try {
+                console.log('Loading analytics data from API...');
+                const response = await fetch('php/api/analytics.php');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                console.log('Analytics API response:', result);
+                
+                if (result.status === 'success') {
+                    // Update analytics dashboard elements
+                    document.getElementById('analytics-revenue-total').textContent = 'tk' + result.data.total_revenue;
+                    document.getElementById('analytics-revenue-commission').textContent = 'tk' + result.data.commission_earned;
+                    document.getElementById('analytics-total-orders').textContent = result.data.total_orders;
+                    document.getElementById('analytics-avg-order').textContent = 'tk' + result.data.avg_order_value;
+                    
+                    console.log('Analytics data updated successfully');
+                } else {
+                    console.error('Failed to load analytics:', result.message);
+                }
+            } catch (error) {
+                console.error('Error loading analytics data:', error);
+            }
+        }
+        
+        // Load restaurant statistics from orders and reviews
+        async function loadRestaurantStats() {
+            try {
+                // Load fresh restaurant data with reviews, rating, etc.
+                const restaurantResponse = await fetch('php/api/restaurants.php?action=get_smart_bites');
+                const restaurantResult = await restaurantResponse.json();
+                
+                if (restaurantResult.success && restaurantResult.restaurant) {
+                    // Update our local restaurant data
+                    restaurantData = restaurantResult.restaurant;
+                    
+                    // Create stats object from restaurant data with explicit type conversion
+                    const stats = {
+                        orders: parseInt(restaurantData.total_orders || 0, 10),
+                        revenue: parseFloat(restaurantData.total_revenue || 0).toFixed(2),
+                        rating: parseFloat(restaurantData.avg_rating || 0).toFixed(1),
+                        totalReviews: parseInt(restaurantData.total_reviews || 0, 10)
+                    };
+                    
+                    console.log('Updated restaurant data:', restaurantData);
+                    console.log('Stats with conversion:', stats);
+                    
+                    // Update restaurant cards - DEBUG CHECKS
+                    console.log('Updating restaurant-orders with:', stats.orders);
+                    console.log('Updating restaurant-revenue with:', 'tk' + stats.revenue);
+                    console.log('Updating restaurant-rating with:', stats.rating);
+                    console.log('Updating restaurant-reviews with:', stats.totalReviews);
+                    
+                    // Check if elements exist first
+                    const restaurantOrdersEl = document.getElementById('restaurant-orders');
+                    const restaurantRevenueEl = document.getElementById('restaurant-revenue');
+                    const restaurantRatingEl = document.getElementById('restaurant-rating');
+                    const restaurantReviewsEl = document.getElementById('restaurant-reviews');
+                    
+                    console.log('DOM Elements found:', {
+                        orders: restaurantOrdersEl !== null,
+                        revenue: restaurantRevenueEl !== null,
+                        rating: restaurantRatingEl !== null,
+                        reviews: restaurantReviewsEl !== null
+                    });
+                    
+                    // Update only if elements exist
+                    if (restaurantOrdersEl) restaurantOrdersEl.textContent = stats.orders;
+                    if (restaurantRevenueEl) restaurantRevenueEl.textContent = 'tk' + stats.revenue;
+                    if (restaurantRatingEl) restaurantRatingEl.textContent = stats.rating;
+                    if (restaurantReviewsEl) restaurantReviewsEl.textContent = stats.totalReviews;
+                    
+                    // Update analytics cards using the correct stats properties
+                    const totalRevenue = parseFloat(stats.revenue || 0);
+                    const totalOrders = parseInt(stats.orders || 0, 10);
+                    const avgOrderValue = totalOrders > 0 ? (totalRevenue / totalOrders) : 0;
+
+                    const analyticsTotalRevenueEl = document.getElementById('analytics-total-revenue');
+                    const analyticsCommissionEl = document.getElementById('analytics-commission');
+                    const analyticsTotalOrdersEl = document.getElementById('analytics-total-orders');
+                    const analyticsAvgOrderEl = document.getElementById('analytics-avg-order');
+
+                    if (analyticsTotalRevenueEl) analyticsTotalRevenueEl.textContent = 'tk' + totalRevenue.toFixed(2);
+                    if (analyticsCommissionEl) analyticsCommissionEl.textContent = 'tk' + (totalRevenue * 0.15).toFixed(2);
+                    if (analyticsTotalOrdersEl) analyticsTotalOrdersEl.textContent = totalOrders;
+                    if (analyticsAvgOrderEl) analyticsAvgOrderEl.textContent = 'tk' + avgOrderValue.toFixed(2);
+                    
+                    // Update table order count
+                    const orderCountCell = document.getElementById('restaurant-order-count');
+                    if (orderCountCell) orderCountCell.textContent = stats.total_orders || 0;
+                    
+                    // Update top restaurant table
+                    const topOrdersCell = document.getElementById('top-restaurant-orders');
+                    const topRevenueCell = document.getElementById('top-restaurant-revenue');
+                    if (topOrdersCell) topOrdersCell.textContent = stats.total_orders || 0;
+                    if (topRevenueCell) topRevenueCell.textContent = 'tk' + (stats.total_revenue || 0);
+                } else {
+                    console.log('No order statistics found');
+                    setDefaultStats();
+                }
+            } catch (error) {
+                console.error('Error loading restaurant stats:', error);
+                setDefaultStats();
+            }
+        }
+        
+        function setDefaultStats() {
+            // Check if elements exist before setting textContent
+            const restaurantOrdersEl = document.getElementById('restaurant-orders');
+            const restaurantRevenueEl = document.getElementById('restaurant-revenue');
+            const restaurantRatingEl = document.getElementById('restaurant-rating');
+            const restaurantReviewsEl = document.getElementById('restaurant-reviews');
+            
+            if (restaurantOrdersEl) restaurantOrdersEl.textContent = '0';
+            if (restaurantRevenueEl) restaurantRevenueEl.textContent = 'tk0';
+            if (restaurantRatingEl) restaurantRatingEl.textContent = restaurantData?.rating || 'N/A';
+            if (restaurantReviewsEl) restaurantReviewsEl.textContent = '0';
+            
+            const analyticsTotalRevenueEl = document.getElementById('analytics-total-revenue');
+            const analyticsCommissionEl = document.getElementById('analytics-commission');
+            const analyticsTotalOrdersEl = document.getElementById('analytics-total-orders');
+            const analyticsAvgOrderEl = document.getElementById('analytics-avg-order');
+            
+            if (analyticsTotalRevenueEl) analyticsTotalRevenueEl.textContent = 'tk0';
+            if (analyticsCommissionEl) analyticsCommissionEl.textContent = 'tk0';
+            if (analyticsTotalOrdersEl) analyticsTotalOrdersEl.textContent = '0';
+            if (analyticsAvgOrderEl) analyticsAvgOrderEl.textContent = 'tk0';
+            
+            // Update table order count
+            const orderCountCell = document.getElementById('restaurant-order-count');
+            if (orderCountCell) orderCountCell.textContent = '0';
+            
+            // Update top restaurant table
+            const topOrdersCell = document.getElementById('top-restaurant-orders');
+            const topRevenueCell = document.getElementById('top-restaurant-revenue');
+            if (topOrdersCell) topOrdersCell.textContent = '0';
+            if (topRevenueCell) topRevenueCell.textContent = 'tk0';
+        }
+        
+        function updateRestaurantCount() {
+            const count = 1; // Smart Bites restaurant exists
+            
+            const totalRestaurantsEl = document.getElementById('total-restaurants');
+            if (totalRestaurantsEl) {
+                totalRestaurantsEl.textContent = count;
+            }
+            
+            // Also update analytics restaurants count
+            const analyticsRestaurants = document.getElementById('analytics-restaurants');
+            if (analyticsRestaurants) {
+                analyticsRestaurants.textContent = count;
+            }
+        }
+
+        function loadSystemStats() {
+            const container = document.getElementById('system-stats');
+            
+            // Calculate stats from loaded data
+            const totalUsers = users.length || 0;
+            const activeUsers = users.filter(u => !u.is_blocked).length || 0;
+            const customers = users.filter(u => u.role === 'customer').length || 0;
+            const deliveryPersons = users.filter(u => u.role === 'delivery_person').length || 0;
+            
+            container.innerHTML = `
+                <div class="row text-center">
+                    <div class="col-6 mb-3">
+                        <h4 class="text-primary">${totalUsers}</h4>
+                        <small>Total Users</small>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h4 class="text-success">${activeUsers}</h4>
+                        <small>Active Users</small>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h4 class="text-info">${customers}</h4>
+                        <small>Customers</small>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <h4 class="text-warning">${deliveryPersons}</h4>
+                        <small>Delivery Persons</small>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getRoleColor(role) {
+            const colors = {
+                'customer': 'primary',
+                'restaurant_admin': 'success',
+                'delivery_person': 'info',
+                'super_admin': 'danger'
+            };
+            return colors[role] || 'secondary';
+        }
+
+        function getDeliveryStatusColor(status) {
+            const colors = {
+                'available': 'success',
+                'busy': 'warning',
+                'offline': 'secondary'
+            };
+            return colors[status] || 'secondary';
+        }
+
+        function addNewUser() {
+            new bootstrap.Modal(document.getElementById('addUserModal')).show();
+        }
+
+        // Restaurant Management Functions
+        async function viewRestaurant(id) {
+            try {
+                const response = await fetch('php/api/restaurants.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        action: 'get_details',
+                        restaurant_id: id
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    const restaurant = data.restaurant;
+                    const modalHtml = `
+                        <div class="modal fade" id="viewRestaurantModal" tabindex="-1">
+                            <div class="modal-dialog modal-lg">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title">Restaurant Details - ${restaurant.name}</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <h6>Restaurant Information</h6>
+                                                <p><strong>Name:</strong> ${restaurant.name}</p>
+                                                <p><strong>Description:</strong> ${restaurant.description || 'N/A'}</p>
+                                                <p><strong>Rating:</strong> ${restaurant.rating ? restaurant.rating + ' ⭐' : 'No ratings yet'}</p>
+                                                <p><strong>Total Reviews:</strong> ${restaurant.total_reviews}</p>
+                                                <p><strong>Status:</strong> <span class="badge bg-${restaurant.is_active ? 'success' : 'danger'}">${restaurant.is_active ? 'Active' : 'Inactive'}</span></p>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <h6>Contact Information</h6>
+                                                <p><strong>Address:</strong> ${restaurant.address}</p>
+                                                <p><strong>Phone:</strong> ${restaurant.phone || 'N/A'}</p>
+                                                <p><strong>Email:</strong> ${restaurant.email || 'N/A'}</p>
+                                                <p><strong>Opening Hours:</strong> ${restaurant.opening_hours || 'N/A'}</p>
+                                                <hr>
+                                                <h6>Admin Information</h6>
+                                                <p><strong>Admin:</strong> ${restaurant.first_name ? restaurant.first_name + ' ' + restaurant.last_name : 'N/A'}</p>
+                                                <p><strong>Admin Email:</strong> ${restaurant.admin_email || 'N/A'}</p>
+                                                <p><strong>Admin Phone:</strong> ${restaurant.admin_phone || 'N/A'}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Remove existing modal if present
+                    const existingModal = document.getElementById('viewRestaurantModal');
+                    if (existingModal) {
+                        existingModal.remove();
+                    }
+                    
+                    // Add modal to body and show
+                    document.body.insertAdjacentHTML('beforeend', modalHtml);
+                    new bootstrap.Modal(document.getElementById('viewRestaurantModal')).show();
+                } else {
+                    alert('Failed to load restaurant details: ' + data.error);
+                }
+            } catch (error) {
+                console.error('Error loading restaurant details:', error);
+                alert('Error loading restaurant details');
+            }
+        }
+        
+        async function suspendRestaurant(id) {
+            if (confirm('Are you sure you want to suspend this restaurant?')) {
+                try {
+                    const response = await fetch('php/api/restaurants.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            action: 'suspend',
+                            restaurant_id: id
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    if (data.success) {
+                        alert(data.message);
+                        loadRestaurantData();
+                    } else {
+                        alert('Failed to suspend restaurant: ' + data.error);
+                    }
+                } catch (error) {
+                    console.error('Error suspending restaurant:', error);
+                    alert('Error suspending restaurant');
+                }
+            }
+        }
+        
+        async function activateRestaurant(id) {
+            if (confirm('Are you sure you want to activate this restaurant?')) {
+                try {
+                    const response = await fetch('php/api/restaurants.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            action: 'activate',
+                            restaurant_id: id
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    if (data.success) {
+                        alert(data.message);
+                        loadRestaurantData();
+                    } else {
+                        alert('Failed to activate restaurant: ' + data.error);
+                    }
+                } catch (error) {
+                    console.error('Error activating restaurant:', error);
+                    alert('Error activating restaurant');
+                }
+            }
+        }
+        
+        async function approveRestaurant(id) {
+            if (confirm('Are you sure you want to approve this restaurant?')) {
+                try {
+                    const response = await fetch('php/api/restaurants.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            action: 'approve',
+                            restaurant_id: id
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    if (data.success) {
+                        alert(data.message);
+                        location.reload();
+                    } else {
+                        alert('Failed to approve restaurant: ' + data.error);
+                    }
+                } catch (error) {
+                    console.error('Error approving restaurant:', error);
+                    alert('Error approving restaurant');
+                }
+            }
+        }
+        
+        async function rejectRestaurant(id) {
+            const reason = prompt('Please provide a reason for rejection:');
+            if (reason && reason.trim()) {
+                try {
+                    const response = await fetch('php/api/restaurants.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            action: 'reject',
+                            restaurant_id: id,
+                            reason: reason
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    if (data.success) {
+                        alert(data.message);
+                        location.reload();
+                    } else {
+                        alert('Failed to reject restaurant: ' + data.error);
+                    }
+                } catch (error) {
+                    console.error('Error rejecting restaurant:', error);
+                    alert('Error rejecting restaurant');
+                }
+            }
+        }
+
+        function addNewDelivery() {
+            // Create and show add delivery person modal
+            const modalHtml = `
+                <div class="modal fade" id="addDeliveryModal" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Add New Delivery Person</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="addDeliveryForm">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="deliveryFirstName" class="form-label">First Name</label>
+                                                <input type="text" class="form-control" id="deliveryFirstName" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="deliveryLastName" class="form-label">Last Name</label>
+                                                <input type="text" class="form-control" id="deliveryLastName" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="deliveryEmail" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="deliveryEmail" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="deliveryPhone" class="form-label">Phone Number</label>
+                                        <input type="tel" class="form-control" id="deliveryPhone" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="deliveryPassword" class="form-label">Password</label>
+                                        <input type="password" class="form-control" id="deliveryPassword" required>
+                                        <div class="form-text">Password must be at least 8 characters long</div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="btn btn-primary" onclick="saveDeliveryPerson()">Save Delivery Person</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Remove existing modal if present
+            const existingModal = document.getElementById('addDeliveryModal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+            
+            // Add modal to page
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            
+            // Show modal
+            new bootstrap.Modal(document.getElementById('addDeliveryModal')).show();
+        }
+
+        function loadDeliveryPersons() {
+            // Filter users to show only delivery persons
+            const deliveryUsers = users.filter(u => u.role === 'delivery_person');
+            const tableBody = document.getElementById('delivery-table');
+
+            // If the delivery table is not present on this page (tab removed), do nothing
+            if (!tableBody) return;
+
+            if (deliveryUsers.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No delivery persons found</td></tr>';
+                return;
+            }
+
+            tableBody.innerHTML = deliveryUsers.map(user => `
+                <tr>
+                    <td>${user.id}</td>
+                    <td>${user.first_name} ${user.last_name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.phone || 'N/A'}</td>
+                    <td><span class="badge bg-${user.is_blocked ? 'danger' : 'success'}">${user.is_blocked ? 'Blocked' : 'Active'}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-${user.is_blocked ? 'success' : 'warning'}" onclick="toggleUserStatus(${user.id}, ${user.is_blocked})">
+                            ${user.is_blocked ? 'Unblock' : 'Block'}
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Load customers (users with role 'customer')
+        function loadCustomers() {
+            const customerUsers = users.filter(u => u.role === 'customer');
+            const tableBody = document.getElementById('customers-table');
+
+            // If the customers table is not present on this page (tab removed), do nothing
+            if (!tableBody) return;
+
+            if (customerUsers.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">No customers found</td></tr>';
+                return;
+            }
+
+            tableBody.innerHTML = customerUsers.map(user => `
+                <tr>
+                    <td>${user.id}</td>
+                    <td>${user.first_name} ${user.last_name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.phone || 'N/A'}</td>
+                    <td><span class="badge bg-${user.is_blocked ? 'danger' : 'success'}">${user.is_blocked ? 'Blocked' : 'Active'}</span></td>
+                    <td>${user.created_at ? new Date(user.created_at).toLocaleDateString() : 'N/A'}</td>
+                    <td>
+                        <button class="btn btn-sm btn-${user.is_blocked ? 'success' : 'warning'}" onclick="toggleUserStatus(${user.id}, ${user.is_blocked})">
+                            ${user.is_blocked ? 'Unblock' : 'Block'}
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Setup search functionality for all management sections
+        function setupSearchFunctionality() {
+            console.log('Setting up search functionality...');
+            
+            // User search
+            const userSearch = document.getElementById('user-search');
+            if (userSearch) {
+                userSearch.oninput = function() {
+                    filterUsers(this.value);
+                };
+            }
+
+            // Delivery search
+            const deliverySearch = document.getElementById('delivery-search');
+            if (deliverySearch) {
+                deliverySearch.oninput = function() {
+                    filterDeliveryPersons(this.value);
+                };
+            }
+
+            // Customer search
+            const customerSearch = document.getElementById('customer-search');
+            if (customerSearch) {
+                customerSearch.oninput = function() {
+                    filterCustomers(this.value);
+                };
+            }
+        }
+
+        // Setup tab search listeners when tabs are clicked
+        function setupTabSearchListeners() {
+            // Re-setup search when tabs are clicked
+            const usersTab = document.getElementById('users-tab');
+            if (usersTab) {
+                usersTab.addEventListener('click', function() {
+                    setTimeout(setupSearchFunctionality, 100);
+                });
+            }
+
+            const deliveryTab = document.getElementById('delivery-tab');
+            if (deliveryTab) {
+                deliveryTab.addEventListener('click', function() {
+                    setTimeout(setupSearchFunctionality, 100);
+                });
+            }
+
+            const customersTab = document.getElementById('customers-tab');
+            if (customersTab) {
+                customersTab.addEventListener('click', function() {
+                    setTimeout(setupSearchFunctionality, 100);
+                });
+            }
+        }
+
+        // Update top restaurants table with real data
+        function updateTopRestaurantsTable(topRestaurants) {
+            const tableBody = document.getElementById('top-restaurants-table');
+            if (!topRestaurants || topRestaurants.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">No restaurant data available</td></tr>';
+                return;
+            }
+            
+            tableBody.innerHTML = topRestaurants.map(restaurant => `
+                <tr>
+                    <td>${restaurant.name}</td>
+                    <td>${restaurant.order_count}</td>
+                    <td>$${restaurant.revenue}</td>
+                    <td>${parseFloat(restaurant.avg_rating).toFixed(1)} ⭐</td>
+                </tr>
+            `).join('');
+        }
+
+        // Load platform settings from database
+        async function loadPlatformSettings() {
+            try {
+                const response = await fetch('php/api/settings.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        action: 'get_settings'
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    const settings = data.settings;
+                    document.getElementById('platformName').value = settings.platform_name || 'Smart Bites';
+                    document.getElementById('supportEmail').value = settings.support_email || 'support@smartbites.com';
+                    document.getElementById('contactPhone').value = settings.contact_phone || '+1 (555) 123-4567';
+                    document.getElementById('platformAddress').value = settings.platform_address || '123 Food Street, Cuisine City, CC 12345';
+                    document.getElementById('operatingFrom').value = settings.operating_from || '08:00';
+                    document.getElementById('operatingTo').value = settings.operating_to || '23:00';
+                }
+            } catch (error) {
+                console.error('Error loading platform settings:', error);
+            }
+        }
+
+        // Load notification settings from database
+        async function loadNotificationSettings() {
+            try {
+                const response = await fetch('php/api/settings.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        action: 'get_notifications'
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    const notifications = data.notifications;
+                    document.getElementById('emailNotifications').checked = notifications.email_notifications == 1;
+                    document.getElementById('smsNotifications').checked = notifications.sms_notifications == 1;
+                    document.getElementById('pushNotifications').checked = notifications.push_notifications == 1;
+                }
+            } catch (error) {
+                console.error('Error loading notification settings:', error);
+            }
+        }
+
+        // Save general settings to database
+        async function saveGeneralSettings() {
+            try {
+                const platformName = document.getElementById('platformName').value;
+                const supportEmail = document.getElementById('supportEmail').value;
+                const contactPhone = document.getElementById('contactPhone').value;
+                const platformAddress = document.getElementById('platformAddress').value;
+                const operatingFrom = document.getElementById('operatingFrom').value;
+                const operatingTo = document.getElementById('operatingTo').value;
+
+                const response = await fetch('php/api/settings.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        action: 'update_settings',
+                        platformName: platformName,
+                        supportEmail: supportEmail,
+                        contactPhone: contactPhone,
+                        platformAddress: platformAddress,
+                        operatingFrom: operatingFrom,
+                        operatingTo: operatingTo
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    alert('Settings updated successfully!');
+                } else {
+                    alert('Error updating settings: ' + data.error);
+                }
+            } catch (error) {
+                console.error('Error saving settings:', error);
+                alert('Error saving settings. Please try again.');
+            }
+        }
+
+        // Save notification settings to database
+        async function saveNotificationSettings() {
+            try {
+                const emailNotifications = document.getElementById('emailNotifications').checked;
+                const smsNotifications = document.getElementById('smsNotifications').checked;
+                const pushNotifications = document.getElementById('pushNotifications').checked;
+
+                const response = await fetch('php/api/settings.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        action: 'update_notifications',
+                        emailNotifications: emailNotifications,
+                        smsNotifications: smsNotifications,
+                        pushNotifications: pushNotifications
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    alert('Notification settings updated successfully!');
+                } else {
+                    alert('Error updating notification settings: ' + data.error);
+                }
+            } catch (error) {
+                console.error('Error saving notification settings:', error);
+                alert('Error saving notification settings. Please try again.');
+            }
+        }
+
+        // View restaurant details function
+        function viewRestaurantDetails() {
+            // Set the restaurant details in the modal
+            if (restaurantData) {
+                const stats = window.realTimeStats || { 
+                    orders: restaurantData.total_orders || 0, 
+                    revenue: restaurantData.total_revenue || '0.00', 
+                    rating: restaurantData.avg_rating || 0, 
+                    totalReviews: restaurantData.total_reviews || 0 
+                };
+                
+                // Update modal values
+                document.getElementById('modal-restaurant-rating').textContent = 
+                    stats.rating > 0 ? stats.rating + ' ⭐' : 'No ratings yet';
+                document.getElementById('modal-restaurant-reviews').textContent = stats.totalReviews;
+                document.getElementById('modal-restaurant-orders').textContent = stats.orders;
+            }
+            
+            // Show restaurant details modal
+            const modal = new bootstrap.Modal(document.getElementById('restaurantDetailsModal'));
+            modal.show();
+        }
+
+        // Clear search functions - moved here to ensure they're defined
+        function clearUserSearch() {
+            console.log('Clearing user search...');
+            const userSearch = document.getElementById('user-search');
+            if (userSearch) {
+                userSearch.value = '';
+                filterUsers(''); // Use filter with empty string to reset
+            }
+        }
+
+        function clearDeliverySearch() {
+            console.log('Clearing delivery search...');
+            const deliverySearch = document.getElementById('delivery-search');
+            if (deliverySearch) {
+                deliverySearch.value = '';
+                filterDeliveryPersons(''); // Use filter with empty string to reset
+            }
+        }
+
+        function clearCustomerSearch() {
+            console.log('Clearing customer search...');
+            const customerSearch = document.getElementById('customer-search');
+            if (customerSearch) {
+                customerSearch.value = '';
+                filterCustomers(''); // Use filter with empty string to reset
+            }
+        }
+
+        // Filter users based on search term
+        function filterUsers(searchTerm) {
+            console.log('Filtering users with term:', searchTerm);
+            console.log('Total users:', users.length);
+            
+            if (!searchTerm || searchTerm.trim() === '') {
+                displayUsers();
+                return;
+            }
+            
+            const filteredUsers = users.filter(user => {
+                const fullName = `${user.first_name} ${user.last_name}`.toLowerCase();
+                const email = user.email.toLowerCase();
+                const search = searchTerm.toLowerCase();
+                return fullName.includes(search) || email.includes(search);
+            });
+            
+            console.log('Filtered users:', filteredUsers.length);
+            displayFilteredUsers(filteredUsers);
+        }
+
+        // Filter delivery persons based on search term
+        function filterDeliveryPersons(searchTerm) {
+            console.log('Filtering delivery persons with term:', searchTerm);
+            const deliveryUsers = users.filter(u => u.role === 'delivery_person');
+            console.log('Total delivery persons:', deliveryUsers.length);
+            
+            if (!searchTerm || searchTerm.trim() === '') {
+                loadDeliveryPersons();
+                return;
+            }
+            
+            const filteredDelivery = deliveryUsers.filter(user => {
+                const fullName = `${user.first_name} ${user.last_name}`.toLowerCase();
+                const email = user.email.toLowerCase();
+                const search = searchTerm.toLowerCase();
+                return fullName.includes(search) || email.includes(search);
+            });
+            
+            console.log('Filtered delivery persons:', filteredDelivery.length);
+            displayFilteredDeliveryPersons(filteredDelivery);
+        }
+
+        // Filter customers based on search term
+        function filterCustomers(searchTerm) {
+            console.log('Filtering customers with term:', searchTerm);
+            const customerUsers = users.filter(u => u.role === 'customer');
+            console.log('Total customers:', customerUsers.length);
+            
+            if (!searchTerm || searchTerm.trim() === '') {
+                loadCustomers();
+                return;
+            }
+            
+            const filteredCustomers = customerUsers.filter(user => {
+                const fullName = `${user.first_name} ${user.last_name}`.toLowerCase();
+                const email = user.email.toLowerCase();
+                const search = searchTerm.toLowerCase();
+                return fullName.includes(search) || email.includes(search);
+            });
+            
+            console.log('Filtered customers:', filteredCustomers.length);
+            displayFilteredCustomers(filteredCustomers);
+        }
+
+        // Display filtered users
+        function displayFilteredUsers(filteredUsers) {
+            const tableBody = document.getElementById('users-table');
+            if (filteredUsers.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No users found matching your search</td></tr>';
+                return;
+            }
+            
+            tableBody.innerHTML = filteredUsers.map(user => `
+                <tr>
+                    <td>${user.id}</td>
+                    <td>${user.first_name} ${user.last_name}</td>
+                    <td>${user.email}</td>
+                    <td><span class="badge bg-${getRoleColor(user.role)}">${user.role.replace('_', ' ')}</span></td>
+                    <td><span class="badge bg-${user.is_blocked ? 'danger' : 'success'}">${user.is_blocked ? 'Blocked' : 'Active'}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-${user.is_blocked ? 'success' : 'warning'}" onclick="toggleUserStatus(${user.id}, ${user.is_blocked})">
+                            ${user.is_blocked ? 'Unblock' : 'Block'}
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Display filtered delivery persons
+        function displayFilteredDeliveryPersons(filteredDelivery) {
+            const tableBody = document.getElementById('delivery-table');
+
+            // If delivery table is not present, nothing to display
+            if (!tableBody) return;
+
+            if (filteredDelivery.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No delivery persons found matching your search</td></tr>';
+                return;
+            }
+
+            tableBody.innerHTML = filteredDelivery.map(user => `
+                <tr>
+                    <td>${user.id}</td>
+                    <td>${user.first_name} ${user.last_name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.phone || 'N/A'}</td>
+                    <td><span class="badge bg-${user.is_blocked ? 'danger' : 'success'}">${user.is_blocked ? 'Blocked' : 'Active'}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-${user.is_blocked ? 'success' : 'warning'}" onclick="toggleUserStatus(${user.id}, ${user.is_blocked})">
+                            ${user.is_blocked ? 'Unblock' : 'Block'}
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Display filtered customers
+        function displayFilteredCustomers(filteredCustomers) {
+            const tableBody = document.getElementById('customers-table');
+
+            // If customers table is not present, nothing to display
+            if (!tableBody) return;
+
+            if (filteredCustomers.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">No customers found matching your search</td></tr>';
+                return;
+            }
+
+            tableBody.innerHTML = filteredCustomers.map(user => `
+                <tr>
+                    <td>${user.id}</td>
+                    <td>${user.first_name} ${user.last_name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.phone || 'N/A'}</td>
+                    <td><span class="badge bg-${user.is_blocked ? 'danger' : 'success'}">${user.is_blocked ? 'Blocked' : 'Active'}</span></td>
+                    <td>${user.created_at ? new Date(user.created_at).toLocaleDateString() : 'N/A'}</td>
+                    <td>
+                        <button class="btn btn-sm btn-${user.is_blocked ? 'success' : 'warning'}" onclick="toggleUserStatus(${user.id}, ${user.is_blocked})">
+                            ${user.is_blocked ? 'Unblock' : 'Block'}
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+
+
+
+        async function saveUser() {
+            const firstName = document.getElementById('userFirstName').value;
+            const lastName = document.getElementById('userLastName').value;
+            const email = document.getElementById('userEmail').value;
+            const role = document.getElementById('userRole').value;
+            
+            if (!firstName || !lastName || !email || !role) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            try {
+                const response = await fetch('php/api/users.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        action: 'add_user',
+                        first_name: firstName,
+                        last_name: lastName,
+                        email: email,
+                        role: role,
+                        password: 'smartbites123' // Default password
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    alert('User added successfully!');
+                    bootstrap.Modal.getInstance(document.getElementById('addUserModal')).hide();
+                    document.getElementById('addUserForm').reset();
+                    loadUsers();
+                } else {
+                    alert('Failed to add user: ' + data.error);
+                }
+            } catch (error) {
+                console.error('Error adding user:', error);
+                alert('Error adding user');
+            }
+        }
+        
+        async function saveDeliveryPerson() {
+            const firstName = document.getElementById('deliveryFirstName').value;
+            const lastName = document.getElementById('deliveryLastName').value;
+            const email = document.getElementById('deliveryEmail').value;
+            const phone = document.getElementById('deliveryPhone').value;
+            const password = document.getElementById('deliveryPassword').value;
+            
+            if (!firstName || !lastName || !email || !phone || !password) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            if (password.length < 8) {
+                alert('Password must be at least 8 characters long');
+                return;
+            }
+            
+            try {
+                const response = await fetch('php/api/users.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        action: 'add_user',
+                        first_name: firstName,
+                        last_name: lastName,
+                        email: email,
+                        phone: phone,
+                        role: 'delivery_person',
+                        password: password
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    alert('Delivery person added successfully!');
+                    bootstrap.Modal.getInstance(document.getElementById('addDeliveryModal')).hide();
+                    document.getElementById('addDeliveryForm').reset();
+                    loadUsers();
+                } else {
+                    alert('Failed to add delivery person: ' + data.error);
+                }
+            } catch (error) {
+                console.error('Error adding delivery person:', error);
+                alert('Error adding delivery person');
+            }
+        }
+
+        function editUser(userId) {
+            alert(`Editing user ${userId}`);
+        }
+
+
+
+        async function toggleUserStatus(userId, isBlocked) {
+            try {
+                const action = isBlocked ? 'unblock' : 'block';
+                const response = await fetch('php/api/users.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        user_id: userId,
+                        action: action
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    // Reload users to get updated status
+                    await loadUsers();
+                    alert(data.message);
+                } else {
+                    alert('Failed to update user status: ' + data.error);
+                }
+            } catch (error) {
+                console.error('Error updating user status:', error);
+                alert('Error updating user status');
+            }
+        }
+
+
+
+
+
+
+        function editProfile() {
+            new bootstrap.Modal(document.getElementById('editProfileModal')).show();
+        }
+
+        function resetPassword() {
+            new bootstrap.Modal(document.getElementById('resetPasswordModal')).show();
+        }
+
+        function saveProfile() {
+            // Here you would implement the API call to save profile changes
+            alert('Profile updated successfully!');
+            bootstrap.Modal.getInstance(document.getElementById('editProfileModal')).hide();
+        }
+
+        function saveNewPassword() {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (newPassword !== confirmPassword) {
+                alert('New passwords do not match!');
+                return;
+            }
+
+            if (newPassword.length < 8) {
+                alert('Password must be at least 8 characters long!');
+                return;
+            }
+
+            // Here you would implement the API call to reset password
+            alert('Password reset successfully!');
+            bootstrap.Modal.getInstance(document.getElementById('resetPasswordModal')).hide();
+            
+            // Clear the form
+            document.getElementById('resetPasswordForm').reset();
+        }
+
+    </script>
+</body>
+</html>
